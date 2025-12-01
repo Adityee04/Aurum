@@ -17,6 +17,14 @@ import stoneNecklace from "@assets/grunge_necklace_3.jpeg";
 import bowChoker from "@assets/grunge_necklace_4.jpeg";
 import gardenChain from "@assets/grunge_necklace_5.jpeg";
 
+// Grunge Goth Earring Images
+import skullCameo from "@assets/grunge_earring_0.jpeg";
+import spiderEarring from "@assets/grunge_earring_1.jpeg";
+import goldCircle from "@assets/grunge_earring_2.jpeg";
+import heartSpike from "@assets/grunge_earring_3.jpeg";
+import scissorEarring from "@assets/grunge_earring_4.jpeg";
+import starHoop from "@assets/grunge_earring_5.jpeg";
+
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
   starPendant, y2kAccessory, haloRing, infinityPendant,
@@ -32,6 +40,12 @@ const productImages: Record<string, string> = {
   "grunge_necklace_3": stoneNecklace,
   "grunge_necklace_4": bowChoker,
   "grunge_necklace_5": gardenChain,
+  "grunge_earrings_0": skullCameo,
+  "grunge_earrings_1": spiderEarring,
+  "grunge_earrings_2": goldCircle,
+  "grunge_earrings_3": heartSpike,
+  "grunge_earrings_4": scissorEarring,
+  "grunge_earrings_5": starHoop,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
@@ -43,6 +57,14 @@ const uniqueProducts: any[] = [
   { category: "grunge", type: "necklace", name: "Midnight Stone Embrace", price: 1550, desc: "Ornate scrolled silver necklace with dark labradorite stone pendant" },
   { category: "grunge", type: "necklace", name: "Crystal Bow Choker", price: 1400, desc: "Black velvet choker with rhinestone bow and silver ornate details" },
   { category: "grunge", type: "necklace", name: "Shadow Garden Chain", price: 1300, desc: "Multi-strand silver ornate necklace with gothic geometric patterns" },
+
+  // GRUNGE GOTH - EARRINGS
+  { category: "grunge", type: "earrings", name: "Skull Cameo Drop", price: 820, desc: "Ornate vintage skull cameo earrings with antique brass caps" },
+  { category: "grunge", type: "earrings", name: "Spider Web Charm", price: 650, desc: "Delicate spider earrings with blue stone accents on chain" },
+  { category: "grunge", type: "earrings", name: "Celestial Gold Hoop", price: 750, desc: "Gold circular hoop drop earrings with dark stone centerpiece" },
+  { category: "grunge", type: "earrings", name: "Heart Spike Chandelier", price: 920, desc: "Silver heart-shaped earrings with dangling metal spike accents" },
+  { category: "grunge", type: "earrings", name: "Gothic Scissor Drop", price: 680, desc: "Antique silver scissor-shaped dangle earrings with ornate handles" },
+  { category: "grunge", type: "earrings", name: "Star Chain Hoop", price: 780, desc: "Black metal hoop earrings with star and spike chain dangles" },
 ];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => {
