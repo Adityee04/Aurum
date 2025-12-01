@@ -50,7 +50,7 @@ export function registerAuthRoutes(app: Express) {
         const otp = generateOTP();
         const expiresAt = getOTPExpiry();
         await storage.createOTP(data.phoneNumber!, otp, expiresAt);
-        console.log(`OTP for ${data.phoneNumber}: ${otp}`); // In production, use Twilio
+        await sendOTPSMS(data.phoneNumber!, otp);
 
         return res.json({ user, requiresVerification: true, verificationMethod: "phone" });
       }
@@ -101,7 +101,7 @@ export function registerAuthRoutes(app: Express) {
         const otp = generateOTP();
         const expiresAt = getOTPExpiry();
         await storage.createOTP(data.phoneNumber!, otp, expiresAt);
-        console.log(`OTP for ${data.phoneNumber}: ${otp}`);
+        await sendOTPSMS(data.phoneNumber!, otp);
 
         return res.json({ requiresOTP: true, phoneNumber: data.phoneNumber });
       }
