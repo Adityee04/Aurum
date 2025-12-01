@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link, useSearch } from "wouter";
-import { ArrowLeft, CreditCard, Truck, Check, ShoppingBag, ChevronDown } from "lucide-react";
+import { ArrowLeft, CreditCard, Truck, Check, ShoppingBag } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,7 +12,7 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { Country, State } from 'country-state-city';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const checkoutSchema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -26,104 +26,49 @@ const checkoutSchema = z.object({
 
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
 
-interface CountryOption {
-  label: string;
-  value: string;
-  isoCode: string;
-}
-
-interface StateOption {
-  label: string;
-  value: string;
-  isoCode: string;
-}
-
-const SearchableDropdown = ({ 
-  label, 
-  options, 
-  value, 
-  onChange, 
-  testId 
-}: { 
-  label: string; 
-  options: any[]; 
-  value: string; 
-  onChange: (val: string) => void;
-  testId: string;
-}) => {
-  const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState("");
-
-  const filtered = options.filter(opt => 
-    opt.label.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const selectedOption = options.find(opt => opt.value === value);
-
-  return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="w-full px-3 py-2 border border-input rounded-md bg-background text-left flex items-center justify-between hover:bg-accent"
-        data-testid={testId}
-      >
-        <span className="text-sm">{selectedOption?.label || `Select ${label}`}</span>
-        <ChevronDown className="w-4 h-4 opacity-50" />
-      </button>
-      
-      {open && (
-        <>
-          <div 
-            className="fixed inset-0 z-40"
-            onClick={() => setOpen(false)}
-          />
-          <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-input rounded-md shadow-lg z-50">
-            <Input
-              placeholder={`Search ${label}...`}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="border-0 border-b rounded-none m-2 w-[calc(100%-1rem)]"
-              autoFocus
-            />
-            <div className="max-h-60 overflow-y-auto">
-              {filtered.length > 0 ? (
-                filtered.map(opt => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      onChange(opt.value);
-                      setOpen(false);
-                      setSearch("");
-                    }}
-                    className="w-full px-3 py-2 text-left text-sm hover:bg-accent block text-left"
-                  >
-                    {opt.label}
-                  </button>
-                ))
-              ) : (
-                <div className="px-3 py-2 text-sm text-muted-foreground">
-                  No options found
-                </div>
-              )}
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  );
-};
+const INDIAN_STATES = [
+  "Andaman and Nicobar Islands",
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chandigarh",
+  "Chhattisgarh",
+  "Dadra and Nagar Haveli",
+  "Daman and Diu",
+  "Delhi",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Ladakh",
+  "Lakshadweep",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Puducherry",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+];
 
 export default function Checkout() {
   const [isLoading, setIsLoading] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [checkingPayment, setCheckingPayment] = useState(false);
-  const [countries, setCountries] = useState<CountryOption[]>([]);
-  const [states, setStates] = useState<StateOption[]>([]);
-  const [selectedCountryCode, setSelectedCountryCode] = useState("");
   const { items, getTotalPrice, clearCart } = useCart();
   const searchString = useSearch();
   const { toast } = useToast();
@@ -160,46 +105,6 @@ export default function Checkout() {
         });
     }
   }, [searchString, clearCart, toast]);
-
-  useEffect(() => {
-    const allCountries = Country.getAllCountries();
-    const countryOptions = allCountries.map(country => ({
-      label: country.name,
-      value: country.name,
-      isoCode: country.isoCode,
-    }));
-    setCountries(countryOptions);
-  }, []);
-
-  const handleCountryChange = (countryName: string) => {
-    form.setValue('country', countryName);
-    const country = countries.find(c => c.value === countryName);
-    if (country) {
-      setSelectedCountryCode(country.isoCode);
-      const stateList = State.getStatesByCountry(country.isoCode);
-      const stateOptions = stateList.map(state => ({
-        label: state.name,
-        value: state.name,
-        isoCode: state.isoCode,
-      }));
-      setStates(stateOptions);
-      form.setValue('state', '');
-    }
-  };
-
-  const handleZipCodeChange = async (zip: string) => {
-    if (zip.length >= 5) {
-      try {
-        const response = await fetch(`https://geocode.maps.co/reverse?lat=40.7128&lon=-74.0060&zip=${zip}`);
-        const data = await response.json();
-        if (data.address && data.address.city) {
-          form.setValue('city', data.address.city);
-        }
-      } catch (error) {
-        console.log("City lookup skipped");
-      }
-    }
-  };
 
   const formRef = useRef<HTMLDivElement>(null);
   const formInView = useInView(formRef, { once: true });
@@ -417,13 +322,14 @@ export default function Checkout() {
                         <FormItem>
                           <FormLabel>Country</FormLabel>
                           <FormControl>
-                            <SearchableDropdown
-                              label="Country"
-                              options={countries}
-                              value={field.value}
-                              onChange={handleCountryChange}
-                              testId="select-country"
-                            />
+                            <Select value={field.value} onValueChange={field.onChange}>
+                              <SelectTrigger data-testid="select-country">
+                                <SelectValue placeholder="Select country" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="India">India</SelectItem>
+                              </SelectContent>
+                            </Select>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -437,13 +343,18 @@ export default function Checkout() {
                           <FormItem>
                             <FormLabel>State</FormLabel>
                             <FormControl>
-                              <SearchableDropdown
-                                label="State"
-                                options={states}
-                                value={field.value}
-                                onChange={(val) => field.onChange(val)}
-                                testId="select-state"
-                              />
+                              <Select value={field.value} onValueChange={field.onChange}>
+                                <SelectTrigger data-testid="select-state">
+                                  <SelectValue placeholder="Select state" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {INDIAN_STATES.map(state => (
+                                    <SelectItem key={state} value={state}>
+                                      {state}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -457,11 +368,9 @@ export default function Checkout() {
                             <FormLabel>City</FormLabel>
                             <FormControl>
                               <Input 
-                                placeholder="New York" 
+                                placeholder="Mumbai" 
                                 {...field} 
                                 data-testid="input-checkout-city"
-                                readOnly
-                                className="bg-muted"
                               />
                             </FormControl>
                             <FormMessage />
@@ -474,15 +383,11 @@ export default function Checkout() {
                       name="zip"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>ZIP Code</FormLabel>
+                          <FormLabel>PIN Code</FormLabel>
                           <FormControl>
                             <Input 
-                              placeholder="10001" 
+                              placeholder="400001" 
                               {...field}
-                              onChange={(e) => {
-                                field.onChange(e);
-                                handleZipCodeChange(e.target.value);
-                              }}
                               data-testid="input-checkout-zip"
                             />
                           </FormControl>
