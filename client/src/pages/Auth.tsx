@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
-import { Mail, Phone, LogIn, UserPlus } from "lucide-react";
+import { Mail, LogIn, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 
 type AuthMode = "login" | "signup";
-type AuthMethod = "email" | "phone";
+type AuthMethod = "email";
 
 export default function Auth() {
   const [mode, setMode] = useState<AuthMode>("login");
@@ -19,12 +19,9 @@ export default function Auth() {
 
   // Form states
   const [email, setEmail] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
   const [password, setPassword] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [otp, setOtp] = useState("");
-  const [showOTPVerification, setShowOTPVerification] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,12 +33,11 @@ export default function Auth() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            email: method === "email" ? email : undefined,
-            phoneNumber: method === "phone" ? phoneNumber : undefined,
-            password: method === "email" ? password : undefined,
+            email,
+            password,
             firstName,
             lastName,
-            authMethod: method,
+            authMethod: "email",
           }),
         });
 
@@ -51,50 +47,28 @@ export default function Auth() {
           return;
         }
 
-        if (data.requiresVerification) {
-          if (method === "phone") setShowOTPVerification(true);
-          toast({ title: "Success", description: "Check your phone/email for verification" });
-        } else {
-          // Signup successful, redirect to home with user ID
-          localStorage.setItem("userId", data.user.id);
-          localStorage.setItem("user", JSON.stringify(data.user));
-          toast({ title: "Welcome!", description: `Account created successfully, ${data.user.firstName}!` });
-          setLocation("/");
-        }
+        // Signup successful, redirect to home with user ID
+        localStorage.setItem("userId", data.user.id);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        toast({ title: "Welcome!", description: `Account created successfully, ${data.user.firstName}!` });
+        setLocation("/");
       } else {
         // Login
-        if (method === "phone") {
-          const res = await fetch("/api/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ phoneNumber, authMethod: "phone" }),
-          });
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, authMethod: "email" }),
+        });
 
-          const data = await res.json();
-          if (!res.ok) {
-            toast({ title: "Error", description: data.error, variant: "destructive" });
-            return;
-          }
-
-          setShowOTPVerification(true);
-          toast({ title: "OTP Sent", description: "Check your phone for the code" });
-        } else {
-          const res = await fetch("/api/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password, authMethod: "email" }),
-          });
-
-          const data = await res.json();
-          if (!res.ok) {
-            toast({ title: "Error", description: data.error, variant: "destructive" });
-            return;
-          }
-
-          localStorage.setItem("userId", data.sessionToken);
-          localStorage.setItem("user", JSON.stringify(data.user));
-          setLocation("/");
+        const data = await res.json();
+        if (!res.ok) {
+          toast({ title: "Error", description: data.error, variant: "destructive" });
+          return;
         }
+
+        localStorage.setItem("userId", data.sessionToken);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        setLocation("/");
       }
     } catch (error) {
       toast({ title: "Error", description: "Something went wrong", variant: "destructive" });
@@ -103,32 +77,6 @@ export default function Auth() {
     }
   };
 
-  const handleOTPSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-
-    try {
-      const res = await fetch("/api/auth/verify-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phoneNumber, code: otp }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        toast({ title: "Error", description: data.error, variant: "destructive" });
-        return;
-      }
-
-      localStorage.setItem("userId", data.sessionToken);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      setLocation("/");
-    } catch (error) {
-      toast({ title: "Error", description: "OTP verification failed", variant: "destructive" });
-    } finally {
-      setLoading(false);
-    }
-  };
 
 
   return (
@@ -155,88 +103,29 @@ export default function Auth() {
         </motion.div>
 
         <Card className="p-6 mb-6">
-          {showOTPVerification ? (
-            <motion.form
-              onSubmit={handleOTPSubmit}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="space-y-4"
-            >
-              <div>
-                <label className="text-sm font-medium mb-2 block">Verification Code</label>
-                <Input
-                  type="text"
-                  maxLength={6}
-                  placeholder="000000"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                  data-testid="input-otp"
-                />
-              </div>
+          <>
+            {/* Mode Tabs */}
+            <div className="flex gap-2 mb-6">
               <Button
-                type="submit"
-                disabled={loading || otp.length !== 6}
-                className="w-full"
-                data-testid="button-verify-otp"
+                variant={mode === "login" ? "default" : "outline"}
+                className="flex-1"
+                onClick={() => setMode("login")}
+                data-testid="button-login-tab"
               >
-                {loading ? "Verifying..." : "Verify Code"}
+                <LogIn className="w-4 h-4 mr-2" />
+                Login
               </Button>
               <Button
-                type="button"
-                variant="ghost"
-                className="w-full"
-                onClick={() => setShowOTPVerification(false)}
+                variant={mode === "signup" ? "default" : "outline"}
+                className="flex-1"
+                onClick={() => setMode("signup")}
+                data-testid="button-signup-tab"
               >
-                Back
+                <UserPlus className="w-4 h-4 mr-2" />
+                Sign Up
               </Button>
-            </motion.form>
-          ) : (
-            <>
-              {/* Mode Tabs */}
-              <div className="flex gap-2 mb-6">
-                <Button
-                  variant={mode === "login" ? "default" : "outline"}
-                  className="flex-1"
-                  onClick={() => setMode("login")}
-                  data-testid="button-login-tab"
-                >
-                  <LogIn className="w-4 h-4 mr-2" />
-                  Login
-                </Button>
-                <Button
-                  variant={mode === "signup" ? "default" : "outline"}
-                  className="flex-1"
-                  onClick={() => setMode("signup")}
-                  data-testid="button-signup-tab"
-                >
-                  <UserPlus className="w-4 h-4 mr-2" />
-                  Sign Up
-                </Button>
-              </div>
+            </div>
 
-              {/* Auth Method Selection */}
-              <div className="grid grid-cols-2 gap-2 mb-6">
-                <Button
-                  type="button"
-                  variant={method === "email" ? "secondary" : "outline"}
-                  size="sm"
-                  onClick={() => setMethod("email")}
-                  data-testid="button-email-method"
-                >
-                  <Mail className="w-4 h-4 mr-2" />
-                  Email
-                </Button>
-                <Button
-                  type="button"
-                  variant={method === "phone" ? "secondary" : "outline"}
-                  size="sm"
-                  onClick={() => setMethod("phone")}
-                  data-testid="button-phone-method"
-                >
-                  <Phone className="w-4 h-4 mr-2" />
-                  Phone
-                </Button>
-              </div>
 
               {/* Auth Form */}
               <motion.form
@@ -274,45 +163,29 @@ export default function Auth() {
                   </>
                 )}
 
-                {method === "email" ? (
-                  <>
-                    <div>
-                      <label className="text-sm font-medium mb-2 block">Email</label>
-                      <Input
-                        type="email"
-                        placeholder="you@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        data-testid="input-email"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium mb-2 block">Password</label>
-                      <Input
-                        type="password"
-                        placeholder="••••••••"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        minLength={6}
-                        data-testid="input-password"
-                      />
-                    </div>
-                  </>
-                ) : (
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Phone Number</label>
-                    <Input
-                      type="tel"
-                      placeholder="+91 9999999999"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      required
-                      data-testid="input-phone"
-                    />
-                  </div>
-                )}
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Email</label>
+                  <Input
+                    type="email"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    data-testid="input-email"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Password</label>
+                  <Input
+                    type="password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    minLength={6}
+                    data-testid="input-password"
+                  />
+                </div>
 
                 <Button
                   type="submit"
@@ -323,9 +196,8 @@ export default function Auth() {
                   {loading ? "Loading..." : mode === "login" ? "Login" : "Create Account"}
                 </Button>
               </motion.form>
+          </>
 
-            </>
-          )}
         </Card>
 
         <p className="text-center text-sm text-muted-foreground">
