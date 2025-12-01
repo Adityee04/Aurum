@@ -196,6 +196,7 @@ export default function Checkout() {
   };
 
   if (orderPlaced && orderData) {
+    // Prices are already in rupees, don't divide by 100
     const subtotal = orderData.items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
     const total = orderData.totalAmount;
     const shipping = total - subtotal;
@@ -271,7 +272,7 @@ export default function Checkout() {
                     <tr key={idx} className="border-b border-muted">
                       <td className="py-2">{item.name}</td>
                       <td className="text-center py-2">x{item.quantity}</td>
-                      <td className="text-right py-2">₹{((item.price * item.quantity) / 100).toFixed(2)}</td>
+                      <td className="text-right py-2">₹{(item.price * item.quantity).toFixed(0)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -281,15 +282,15 @@ export default function Checkout() {
             <div className="bg-amber-50 p-4 rounded mb-6">
               <div className="flex justify-between mb-2">
                 <span>Subtotal:</span>
-                <span>₹{(subtotal / 100).toFixed(2)}</span>
+                <span>₹{subtotal.toFixed(0)}</span>
               </div>
               <div className="flex justify-between mb-3 pb-3 border-b border-muted">
                 <span>Shipping:</span>
-                <span>₹{(shipping / 100).toFixed(2)}</span>
+                <span>₹{shipping.toFixed(0)}</span>
               </div>
               <div className="flex justify-between font-bold text-lg text-amber-600">
                 <span>TOTAL:</span>
-                <span>₹{(total / 100).toFixed(2)}</span>
+                <span>₹{total.toFixed(0)}</span>
               </div>
             </div>
 
