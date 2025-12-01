@@ -349,18 +349,14 @@ export default function Checkout() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4 py-4 border-t border-b border-border">
+                  <div className="grid grid-cols-2 gap-4 py-4 border-t border-b border-border">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Truck className="w-4 h-4" />
-                      <span>Free shipping over $50</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Shield className="w-4 h-4" />
-                      <span>Secure payment</span>
+                      <span>Free shipping over ₹2500</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <CreditCard className="w-4 h-4" />
-                      <span>All cards accepted</span>
+                      <span>COD Only</span>
                     </div>
                   </div>
 
@@ -431,7 +427,7 @@ export default function Checkout() {
                 </div>
                 {shippingCost > 0 && (
                   <p className="text-xs text-muted-foreground">
-                    Free shipping on orders over $50
+                    Free shipping on orders over ₹2500
                   </p>
                 )}
               </div>
