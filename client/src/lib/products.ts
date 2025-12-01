@@ -17,7 +17,15 @@ const defaultImages = [
 const getImage = (index: number) => defaultImages[index % defaultImages.length];
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
-const uniqueProducts: any[] = [];
+const uniqueProducts: any[] = [
+  // GRUNGE GOTH - NECKLACES
+  { category: "grunge", type: "necklace", name: "Obsidian Corset Choker", price: 1450, desc: "Ornate silver corset-style choker with dramatic black ribbon lacing" },
+  { category: "grunge", type: "necklace", name: "Divine Wings Cross", price: 1650, desc: "Intricate winged cross pendant in antique silver on detailed chain" },
+  { category: "grunge", type: "necklace", name: "Bat Wing Divinity", price: 1350, desc: "Elegant bat wing V-pendant with black cord and silver accents" },
+  { category: "grunge", type: "necklace", name: "Midnight Stone Embrace", price: 1550, desc: "Ornate scrolled silver necklace with dark labradorite stone pendant" },
+  { category: "grunge", type: "necklace", name: "Crystal Bow Choker", price: 1400, desc: "Black velvet choker with rhinestone bow and silver ornate details" },
+  { category: "grunge", type: "necklace", name: "Shadow Garden Chain", price: 1300, desc: "Multi-strand silver ornate necklace with gothic geometric patterns" },
+];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => ({
   id: `prod_${p.category}_${p.type}_${idx}`,
