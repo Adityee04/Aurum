@@ -1,15 +1,17 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { ShoppingBag, Menu, X, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
+import { useAuth } from "@/lib/authContext";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
   const { getTotalItems, openCart } = useCart();
+  const { user, logout } = useAuth();
   const totalItems = getTotalItems();
 
   useEffect(() => {
@@ -127,6 +129,29 @@ export function Header() {
               </Button>
             </motion.div>
 
+            {user ? (
+              <div className="hidden md:flex items-center gap-2">
+                <span className="text-sm font-medium text-muted-foreground px-2">
+                  {user.firstName}
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={logout}
+                  data-testid="button-logout"
+                >
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <Link href="/auth">
+                <Button variant="default" size="sm" data-testid="button-login">
+                  Login
+                </Button>
+              </Link>
+            )}
+
             <Button
               variant="ghost"
               size="icon"
@@ -174,6 +199,31 @@ export function Header() {
                   </Link>
                 </motion.div>
               ))}
+              <div className="pt-2 mt-2 border-t border-border">
+                {user ? (
+                  <>
+                    <span className="block py-2 px-4 text-sm font-medium text-muted-foreground">
+                      {user.firstName} {user.lastName}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={logout}
+                      className="w-full"
+                      data-testid="button-mobile-logout"
+                    >
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Logout
+                    </Button>
+                  </>
+                ) : (
+                  <Link href="/auth">
+                    <Button variant="default" className="w-full" data-testid="button-mobile-login">
+                      Login / Sign Up
+                    </Button>
+                  </Link>
+                )}
+              </div>
             </nav>
           </motion.div>
         )}
