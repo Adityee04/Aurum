@@ -1,170 +1,179 @@
-// Email service using SendGrid connector
-// The SendGrid connector will be setup by the user via integration
+// SendGrid email service - Uses Replit's SendGrid connector
+import sgMail from '@sendgrid/mail';
 
-interface OrderConfirmationData {
+let connectionSettings: any;
+
+async function getCredentials() {
+  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
+  const xReplitToken = process.env.REPL_IDENTITY
+    ? 'repl ' + process.env.REPL_IDENTITY
+    : process.env.WEB_REPL_RENEWAL
+    ? 'depl ' + process.env.WEB_REPL_RENEWAL
+    : null;
+
+  if (!xReplitToken) {
+    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
+  }
+
+  connectionSettings = await fetch(
+    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=sendgrid',
+    {
+      headers: {
+        'Accept': 'application/json',
+        'X_REPLIT_TOKEN': xReplitToken
+      }
+    }
+  ).then(res => res.json()).then(data => data.items?.[0]);
+
+  if (!connectionSettings || (!connectionSettings.settings.api_key || !connectionSettings.settings.from_email)) {
+    throw new Error('SendGrid not connected');
+  }
+  return { apiKey: connectionSettings.settings.api_key, email: connectionSettings.settings.from_email };
+}
+
+// Never cache this client - access tokens expire
+async function getUncachableSendGridClient() {
+  const { apiKey, email } = await getCredentials();
+  sgMail.setApiKey(apiKey);
+  return {
+    client: sgMail,
+    fromEmail: email
+  };
+}
+
+export interface OrderConfirmationData {
   customerName: string;
   customerEmail: string;
   orderId: string;
-  items: Array<{
-    name: string;
-    quantity: number;
-    price: number;
-  }>;
+  items: any[];
   totalAmount: number;
   shippingAddress: string;
 }
 
-function generateOrderConfirmationHTML(data: OrderConfirmationData): string {
-  const itemsHTML = data.items.map(item => `
-    <tr style="border-bottom: 1px solid #eee;">
-      <td style="padding: 12px; text-align: left;">${item.name}</td>
-      <td style="padding: 12px; text-align: center;">×${item.quantity}</td>
-      <td style="padding: 12px; text-align: right;">₹${item.price}</td>
-    </tr>
-  `).join("");
+export async function sendOrderConfirmationEmail(data: OrderConfirmationData) {
+  try {
+    const { client, fromEmail } = await getUncachableSendGridClient();
 
-  return `
+    const itemsHtml = data.items
+      .map(
+        (item) => `
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px; text-align: left;">${item.name}</td>
+        <td style="padding: 12px; text-align: center;">x${item.quantity}</td>
+        <td style="padding: 12px; text-align: right;">₹${(item.price / 100).toFixed(2)}</td>
+      </tr>
+    `
+      )
+      .join('');
+
+    const subtotal = data.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const total = data.totalAmount;
+    const shipping = total - subtotal;
+
+    const htmlContent = `
     <!DOCTYPE html>
     <html>
-    <head>
-      <meta charset="UTF-8">
-      <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { text-align: center; border-bottom: 2px solid #d4af37; padding-bottom: 20px; margin-bottom: 30px; }
-        .logo { font-size: 28px; font-weight: bold; color: #d4af37; }
-        .content { margin-bottom: 30px; }
-        .order-items { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        .total { text-align: right; font-size: 18px; font-weight: bold; color: #d4af37; padding-top: 10px; }
-        .footer { text-align: center; color: #666; font-size: 12px; border-top: 1px solid #eee; padding-top: 20px; }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <div class="header">
-          <div class="logo">Au</div>
-          <h1>Order Confirmation</h1>
-        </div>
-        <div class="content">
-          <p>Hi ${data.customerName},</p>
-          <p>Thank you for your order! We're thrilled you chose Aurum. Your beautiful pieces are being prepared with love.</p>
-          
-          <h3>Order Details</h3>
-          <p><strong>Order ID:</strong> ${data.orderId}</p>
-          
-          <h3>Items</h3>
-          <table class="order-items">
-            <thead style="background-color: #f5f5f5;">
-              <tr>
-                <th style="padding: 12px; text-align: left;">Item</th>
-                <th style="padding: 12px; text-align: center;">Qty</th>
-                <th style="padding: 12px; text-align: right;">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${itemsHTML}
-            </tbody>
-          </table>
-          
-          <p class="total">Total: ₹${data.totalAmount}</p>
-          
-          <h3>Shipping Address</h3>
-          <p>${data.shippingAddress}</p>
-          
-          <p style="margin-top: 30px;">You'll receive tracking information soon. If you have any questions, reach out to us at hello@aurum.com</p>
-          
-          <p>For Whatever You Wanna Serve ✨</p>
-        </div>
-        <div class="footer">
-          <p>© Aurum Jewelry. All rights reserved.</p>
-          <p>This is an automated message, please don't reply to this email.</p>
-        </div>
-      </div>
-    </body>
-    </html>
-  `;
-}
-
-function generateOTPEmailHTML(otp: string): string {
-  return `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset="UTF-8">
-      <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { text-align: center; border-bottom: 2px solid #d4af37; padding-bottom: 20px; margin-bottom: 30px; }
-        .logo { font-size: 28px; font-weight: bold; color: #d4af37; }
-        .otp-box { background-color: #f5f5f5; text-align: center; padding: 20px; border-radius: 8px; margin: 30px 0; }
-        .otp { font-size: 32px; font-weight: bold; color: #d4af37; letter-spacing: 2px; }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <div class="header">
-          <div class="logo">Au</div>
-          <h1>Login Verification</h1>
-        </div>
-        <div class="content">
-          <p>Your login verification code is:</p>
-          <div class="otp-box">
-            <p class="otp">${otp}</p>
-            <p style="color: #999; font-size: 12px;">This code expires in 15 minutes</p>
+      <head>
+        <meta charset="UTF-8">
+        <style>
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #333; }
+          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+          .header { background: linear-gradient(135deg, #d4af37 0%, #f0e68c 100%); padding: 30px; text-align: center; color: #333; border-radius: 8px 8px 0 0; }
+          .header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+          .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px; }
+          .order-id { font-size: 14px; color: #666; margin-top: 10px; }
+          .section { margin: 20px 0; }
+          .section-title { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #333; }
+          table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+          th { background: #f0f0f0; padding: 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+          .summary { background: white; padding: 20px; border-radius: 6px; border: 1px solid #eee; margin: 20px 0; }
+          .summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+          .summary-row.total { border-bottom: none; font-weight: 600; font-size: 18px; color: #d4af37; padding-top: 12px; }
+          .address { background: white; padding: 15px; border-radius: 6px; border: 1px solid #eee; line-height: 1.6; }
+          .payment-method { background: #fff9e6; padding: 15px; border-radius: 6px; border-left: 4px solid #d4af37; margin: 15px 0; }
+          .footer { text-align: center; margin-top: 30px; color: #666; font-size: 12px; border-top: 1px solid #eee; padding-top: 20px; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h1>Order Confirmed!</h1>
+            <div class="order-id">Order #${data.orderId.substring(0, 8).toUpperCase()}</div>
           </div>
-          <p>If you didn't request this code, please ignore this email.</p>
-          <p>For Whatever You Wanna Serve ✨</p>
+
+          <div class="content">
+            <p>Hi ${data.customerName},</p>
+            <p>Thank you for your order from Aurum handmade jewelry! We're thrilled to have you. Your order has been confirmed and we're preparing it for shipment.</p>
+
+            <div class="section">
+              <div class="section-title">Order Details</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${itemsHtml}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="summary">
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>₹${(subtotal / 100).toFixed(2)}</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping:</span>
+                <span>₹${(shipping / 100).toFixed(2)}</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total:</span>
+                <span>₹${(total / 100).toFixed(2)}</span>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">Shipping Address</div>
+              <div class="address">
+                ${data.shippingAddress.split(',').map(line => line.trim()).join('<br>')}
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">Payment Method</div>
+              <div class="payment-method">
+                <strong>Cash on Delivery (COD)</strong><br>
+                Payment will be collected at the time of delivery.
+              </div>
+            </div>
+
+            <p>You'll receive a shipping update once your order is dispatched. If you have any questions, feel free to reach out to us.</p>
+
+            <div class="footer">
+              <p>Aurum Handmade Jewelry - Beachy Ocean Aesthetic</p>
+              <p>Questions? Contact us at support@aurum.com</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </body>
+      </body>
     </html>
-  `;
-}
+    `;
 
-export async function sendOrderConfirmationEmail(data: OrderConfirmationData): Promise<boolean> {
-  try {
-    const html = generateOrderConfirmationHTML(data);
-    
-    console.log(`[SENDGRID] Sending order confirmation to ${data.customerEmail}`);
-    
-    // In production, this will use the SendGrid connector:
-    // const response = await fetch('/api/email/send', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({
-    //     to: data.customerEmail,
-    //     subject: `Order Confirmation - Aurum Order #${data.orderId.slice(0, 8)}`,
-    //     html,
-    //   })
-    // });
-    
-    return true;
-  } catch (error) {
-    console.error("Error sending email:", error);
-    return false;
-  }
-}
+    const msg = {
+      to: data.customerEmail,
+      from: fromEmail,
+      subject: `Order Confirmation - Aurum Jewelry #${data.orderId.substring(0, 8).toUpperCase()}`,
+      html: htmlContent,
+    };
 
-export async function sendOTPEmail(email: string, otp: string): Promise<boolean> {
-  try {
-    const html = generateOTPEmailHTML(otp);
-    
-    console.log(`[SENDGRID] Sending OTP email to ${email}`);
-    
-    // In production:
-    // const response = await fetch('/api/email/send', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({
-    //     to: email,
-    //     subject: 'Your Aurum Verification Code',
-    //     html,
-    //   })
-    // });
-    
-    return true;
+    await client.send(msg);
+    console.log(`Order confirmation email sent to ${data.customerEmail}`);
   } catch (error) {
-    console.error("Error sending OTP email:", error);
-    return false;
+    console.error('Failed to send order confirmation email:', error);
+    throw error;
   }
 }

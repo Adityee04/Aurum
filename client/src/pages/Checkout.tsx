@@ -149,14 +149,18 @@ export default function Checkout() {
       const response = await apiRequest("POST", "/api/orders", orderData);
       const result = await response.json();
 
-      if (result.checkoutUrl) {
-        window.location.href = result.checkoutUrl;
-      } else {
+      if (result.success) {
         setOrderPlaced(true);
         clearCart();
         toast({
           title: "Order placed!",
           description: "Thank you for your order. You'll receive a confirmation email soon.",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: result.error || "Failed to place order",
+          variant: "destructive",
         });
       }
     } catch (error) {

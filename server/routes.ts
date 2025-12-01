@@ -29,48 +29,29 @@ export async function registerRoutes(
     try {
       const orderData = insertOrderSchema.parse(req.body);
       
-      const stripe = await getUncachableStripeClient();
-      
-      const lineItems = orderData.items.map((item: any) => ({
-        price_data: {
-          currency: 'usd',
-          product_data: {
-            name: item.name,
-            images: [item.image].filter(Boolean),
-          },
-          unit_amount: item.price,
-        },
-        quantity: item.quantity,
-      }));
-
-      const baseUrl = `${req.protocol}://${req.get('host')}`;
-      
-      const session = await stripe.checkout.sessions.create({
-        payment_method_types: ['card'],
-        line_items: lineItems,
-        mode: 'payment',
-        success_url: `${baseUrl}/checkout?success=true&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${baseUrl}/checkout?canceled=true`,
-        customer_email: orderData.customerEmail,
-        metadata: {
-          customerName: orderData.customerName,
-          shippingAddress: orderData.shippingAddress,
-        },
-        shipping_address_collection: {
-          allowed_countries: ['US', 'CA', 'GB', 'AU'],
-        },
-      });
-
+      // Create order with COD status
       const order = await storage.createOrder({
         ...orderData,
-        stripeSessionId: session.id,
-        status: "pending_payment",
+        status: "confirmed",
       });
+
+      // Send order confirmation email
+      try {
+        await sendOrderConfirmationEmail({
+          customerName: order.customerName,
+          customerEmail: order.customerEmail,
+          orderId: order.id,
+          items: order.items,
+          totalAmount: order.totalAmount,
+          shippingAddress: order.shippingAddress,
+        });
+      } catch (emailError) {
+        console.error("Failed to send email but order created:", emailError);
+      }
 
       res.json({ 
         order, 
-        checkoutUrl: session.url,
-        sessionId: session.id 
+        success: true 
       });
     } catch (error) {
       console.error("Error creating order:", error);
