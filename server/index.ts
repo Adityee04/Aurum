@@ -1,14 +1,10 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
-import { setupWebSocket } from "./ws";
 import { createServer } from "http";
 
 const app = express();
 const httpServer = createServer(app);
-
-// Setup WebSocket for real-time notifications
-setupWebSocket(httpServer);
 
 declare module "http" {
   interface IncomingMessage {
