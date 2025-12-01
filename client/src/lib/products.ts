@@ -10,12 +10,12 @@ import haloRing from "@assets/generated_images/pearl_halo_gold_ring.png";
 import infinityPendant from "@assets/generated_images/gold_infinity_pearl_pendant.png";
 
 // Grunge Goth Necklace Images
-import corsetChoker from "@assets/download (8)_1764597289702.jpeg";
-import wingsCross from "@assets/Depop Women's Jewelry_1764597289703.jpeg";
-import batWing from "@assets/M_1764597440393.jpeg";
-import stoneNecklace from "@assets/download (9)_1764597440394.jpeg";
-import bowChoker from "@assets/@𝐬𝐮𝐠𝐚_𝐧_𝐜𝐫𝐞𝐚𝐦 ♡_1764597440394.jpeg";
-import gardenChain from "@assets/Jewellery Department _ Good morning! The sun is shining, the birds are singing, and we're… spending the morning inside with a whole sale's worth of jewellery to… _ Instagram_1764597440395.jpeg";
+import corsetChoker from "@assets/grunge_necklace_0.jpeg";
+import wingsCross from "@assets/grunge_necklace_1.jpeg";
+import batWing from "@assets/grunge_necklace_2.jpeg";
+import stoneNecklace from "@assets/grunge_necklace_3.jpeg";
+import bowChoker from "@assets/grunge_necklace_4.jpeg";
+import gardenChain from "@assets/grunge_necklace_5.jpeg";
 
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
