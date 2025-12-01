@@ -1,13 +1,13 @@
 import type { Product, AestheticCategory, ProductType } from "@shared/schema";
 
-import leafNecklace from "@assets/generated_images/nature-inspired_gold_leaf_necklace.png";
-import branchEarrings from "@assets/generated_images/organic_branch_wire_earrings.png";
-import geodeRing from "@assets/generated_images/geode_crystal_statement_ring.png";
-import bohoBracelet from "@assets/generated_images/boho_charm_layered_bracelet.png";
-import grungeNecklace from "@assets/generated_images/grunge_chunky_chain_necklace.png";
-import y2kClips from "@assets/generated_images/y2k_butterfly_hair_clips.png";
-import girlyNecklace from "@assets/generated_images/girly_pop_heart_necklace.png";
-import fairyTiara from "@assets/generated_images/fairy_tiara_headpiece.png";
+import pearlNecklace from "@assets/generated_images/elegant_pearl_necklace.png";
+import goldEarrings from "@assets/generated_images/gold_chain_pearlescent_earrings.png";
+import serpentRing from "@assets/generated_images/elegant_gold_serpent_ring.png";
+import pearlBracelet from "@assets/generated_images/delicate_pearl_and_gold_bracelet.png";
+import starPendant from "@assets/generated_images/gold_star_pendant_necklace.png";
+import y2kAccessory from "@assets/generated_images/celestial_gold_charm_anklet.png";
+import haloRing from "@assets/generated_images/pearl_halo_gold_ring.png";
+import infinityPendant from "@assets/generated_images/gold_infinity_pearl_pendant.png";
 
 export const products: Product[] = [
   {
