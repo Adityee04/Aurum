@@ -34,6 +34,8 @@ export type ProductType = typeof productTypes[number];
 // Enhanced Users table with multi-auth support
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
   email: text("email").unique(),
   phoneNumber: text("phone_number").unique(),
   passwordHash: text("password_hash"),

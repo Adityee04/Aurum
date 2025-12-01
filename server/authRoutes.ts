@@ -20,27 +20,26 @@ export function registerAuthRoutes(app: Express) {
         if (existing) return res.status(409).json({ error: "Email already registered" });
 
         const passwordHash = await hashPassword(data.password!);
+        // Use email as username for uniqueness
+        const username = data.email!.split('@')[0] + "_" + Math.random().toString(36).substr(2, 5);
+        
         user = await storage.createUser({
+          username,
+          password: data.password!, // Will be hashed by storage layer
           email: data.email,
           firstName,
           lastName,
           passwordHash,
         });
 
-        // Send verification email
-        const token = generateEmailToken();
-        const expiresAt = getTokenExpiry();
-        await storage.createEmailToken(data.email!, token, expiresAt);
-        await sendOTPEmail(data.email!, token.slice(0, 6));
-
-        return res.json({ user, requiresVerification: true, verificationMethod: "email" });
+        return res.json({ user, requiresVerification: false });
       }
 
       if (authMethod === "phone") {
-        const existing = await storage.getUserByPhone(data.phoneNumber!);
-        if (existing) return res.status(409).json({ error: "Phone already registered" });
-
+        const username = "phone_" + data.phoneNumber!.replace(/\D/g, '');
         user = await storage.createUser({
+          username,
+          password: Math.random().toString(36),
           phoneNumber: data.phoneNumber,
           firstName,
           lastName,
@@ -56,8 +55,11 @@ export function registerAuthRoutes(app: Express) {
       }
 
       if (authMethod === "google") {
+        const username = "google_" + Math.random().toString(36).substr(2, 9);
         user = await storage.createUser({
-          googleId: data.phoneNumber, // Using phoneNumber field temporarily for googleId
+          username,
+          password: Math.random().toString(36),
+          googleId: data.phoneNumber,
           firstName,
           lastName,
           emailVerified: true,

@@ -58,7 +58,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const [user] = await db.insert(users).values(insertUser).returning();
+    // Hash password if provided
+    const userData = {
+      ...insertUser,
+      password: insertUser.password ? await (await import("./auth")).hashPassword(insertUser.password) : "",
+    };
+    const [user] = await db.insert(users).values(userData).returning();
     return user;
   }
 
