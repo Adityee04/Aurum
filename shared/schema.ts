@@ -11,8 +11,7 @@ export const aestheticCategories = [
   "boho",
   "cottagecore",
   "formal",
-  "casual",
-  "edgy"
+  "casual"
 ] as const;
 
 export type AestheticCategory = typeof aestheticCategories[number];
