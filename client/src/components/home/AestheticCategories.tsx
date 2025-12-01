@@ -10,11 +10,11 @@ import infinityPendant from "@assets/generated_images/gold_infinity_pearl_pendan
 import pearlNecklace from "@assets/generated_images/elegant_pearl_necklace.png";
 
 const aesthetics: { category: AestheticCategory; image: string; color: string; title: string; desc: string }[] = [
-  { category: "grunge", image: serpentRing, color: "from-slate-900/70 to-slate-800/50", title: "Grunge Goth", desc: "Edgy curves. Dark vibes. Main character energy." },
-  { category: "y2k", image: starPendant, color: "from-slate-700/70 to-slate-600/50", title: "Y2K Revival", desc: "Celestial moments. Nostalgia meets now." },
-  { category: "girly-pop", image: haloRing, color: "from-slate-600/70 to-slate-500/50", title: "Girly Pop", desc: "Pearl perfection. Serving looks." },
-  { category: "boho", image: infinityPendant, color: "from-slate-700/70 to-slate-600/50", title: "Boho Wanderer", desc: "Infinite grace. Ethereal flow." },
-  { category: "cottagecore", image: pearlNecklace, color: "from-slate-800/70 to-slate-700/50", title: "Cottagecore Dream", desc: "Timeless elegance. Enchanted luxe." },
+  { category: "grunge", image: serpentRing, color: "from-slate-900/70 to-slate-800/50", title: "Grunge Goth", desc: "Dark & moody. Edgy curves. Not like other girls energy." },
+  { category: "y2k", image: starPendant, color: "from-slate-700/70 to-slate-600/50", title: "Y2K Revival", desc: "Nostalgic. Celestial coded. It girl era vibes." },
+  { category: "girly-pop", image: haloRing, color: "from-slate-600/70 to-slate-500/50", title: "Girly Pop", desc: "Soft luxury. Pearl girl. Main character moment." },
+  { category: "boho", image: infinityPendant, color: "from-slate-700/70 to-slate-600/50", title: "Boho Wanderer", desc: "Free spirit. Ethereal & timeless. Travel mood." },
+  { category: "cottagecore", image: pearlNecklace, color: "from-slate-800/70 to-slate-700/50", title: "Cottagecore Dream", desc: "Enchanted. Old money aesthetic. Whimsically elegant." },
 ];
 
 export function AestheticCategories() {
