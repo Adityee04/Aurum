@@ -2,8 +2,8 @@ import { useRef } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { Sparkles, Heart, Leaf, Globe, Users, Star } from "lucide-react";
 
-import natureBackground from "@assets/stock_images/nature_background_mo_064ca462.jpg";
-import heroBackground from "@assets/stock_images/nature_background_mo_e122ce46.jpg";
+import oceanImage from "@assets/generated_images/dusky_sunset_beach_ocean_aesthetic.png";
+import heroBackground from "@assets/generated_images/elegant_ocean_luxury_background.png";
 
 export default function About() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -22,24 +22,24 @@ export default function About() {
 
   const values = [
     {
-      icon: Leaf,
-      title: "Nature's Embrace",
-      description: "Every design mimics the organic beauty of the world around us, from twisted branches to crystal geodes.",
-    },
-    {
       icon: Sparkles,
-      title: "Dreamy Aesthetics",
-      description: "From subtle shimmer to bold statements, our jewelry elevates your look with magical allure.",
+      title: "Oceanic Elegance",
+      description: "Inspired by dusky sunsets and ethereal waves, each design captures timeless coastal beauty.",
     },
     {
       icon: Heart,
-      title: "Handmade with Soul",
-      description: "Every piece is crafted with care, ensuring unique quality you won't find anywhere else.",
+      title: "Luminous Luxury",
+      description: "Dainty gold jewelry that gleams like light on ocean water, elevating every moment.",
+    },
+    {
+      icon: Sparkles,
+      title: "Handcrafted Grace",
+      description: "Every piece is crafted with soul and precision, ensuring heirloom quality and uniqueness.",
     },
     {
       icon: Globe,
-      title: "Conscious Creation",
-      description: "We're committed to sustainable practices and ethical sourcing in everything we create.",
+      title: "Conscious Beauty",
+      description: "We're committed to ethical creation and sustainable practices in every piece we craft.",
     },
   ];
 
@@ -110,27 +110,26 @@ export default function About() {
               transition={{ duration: 0.8 }}
             >
               <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-light mb-6">
-                Where Nature Meets
+                Where Ocean Meets
                 <br />
-                <span className="font-medium">Imagination</span>
+                <span className="font-medium">Elegance</span>
               </h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  At Aurum, our inspiration flows straight from the earth – think the organic 
-                  twists of tree branches, the delicate veins of a leaf, or the hidden shimmer 
-                  within a geode. We transform these natural wonders into wearable art, giving 
-                  you that main character energy every single day.
+                  At Aurum, our inspiration flows from the ethereal beauty of dusky sunset beaches and ocean 
+                  vibes. We imagine the gentle flow of waves, the luminous glow of gold catching light on water, 
+                  and that peaceful feeling of standing at the ocean's edge. We transform these coastal moments 
+                  into dainty, timeless jewelry that gives you main character energy every single day.
                 </p>
                 <p>
-                  Each piece is a little bit of magic, designed to bring a touch of the 
-                  fantastical to your everyday and your most epic moments. We get it – you're 
-                  not just buying a necklace or a ring; you're investing in a mood, a persona, 
-                  an entire vibe.
+                  Each piece is a little bit of magic, designed to capture that oceanic elegance and bring it 
+                  into your everyday moments. Whether you're creating a mood, expressing your vibe, or just wanting 
+                  to feel like the main character – you're not just buying jewelry; you're investing in a feeling, 
+                  a persona, an entire aesthetic.
                 </p>
                 <p>
-                  Our name "Aurum" comes from the Latin word for gold, and our logo "Au" is its 
-                  chemical symbol. It represents the intrinsic value, timelessness, and precious 
-                  nature we infuse into every piece we create.
+                  Our name "Aurum" comes from the Latin word for gold, and our logo "Au" is its chemical symbol. 
+                  It represents the intrinsic value, timelessness, and precious elegance we infuse into every piece we create.
                 </p>
               </div>
             </motion.div>
@@ -143,8 +142,8 @@ export default function About() {
             >
               <div className="aspect-[4/5] rounded-2xl overflow-hidden">
                 <img
-                  src={natureBackground}
-                  alt="Nature inspiration"
+                  src={oceanImage}
+                  alt="Ocean sunset inspiration"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -155,8 +154,8 @@ export default function About() {
                 className="absolute -bottom-6 -right-6 left-12 bg-card border border-card-border rounded-xl p-6 shadow-lg"
               >
                 <p className="font-display text-lg italic text-foreground">
-                  "Like gold itself, our jewelry is crafted to be cherished, enduring, 
-                  and a beacon of beauty."
+                  "Like gold gleaming on ocean waves, our jewelry is timeless, luminous, 
+                  and eternally beautiful."
                 </p>
               </motion.div>
             </motion.div>

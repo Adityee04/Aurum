@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Sparkles, Heart, Leaf } from "lucide-react";
+import { ArrowRight, Sparkles, Heart, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import natureBackground from "@assets/stock_images/nature_background_mo_e3a63ea2.jpg";
+import oceanBackground from "@assets/generated_images/luxury_sunset_beach_landscape.png";
 
 export function BrandStory() {
   const ref = useRef<HTMLElement>(null);
@@ -18,19 +18,19 @@ export function BrandStory() {
 
   const features = [
     {
-      icon: Leaf,
-      title: "Nature's Embrace",
-      description: "Each design mimics the organic beauty of the world around us",
+      icon: Waves,
+      title: "Ocean Inspired",
+      description: "Ethereal designs flowing like dusky sunset waves on water",
     },
     {
       icon: Sparkles,
-      title: "Dreamy Aesthetics",
-      description: "From subtle shimmer to bold statements, elevate your look",
+      title: "Luminous Beauty",
+      description: "Gold catching light like ocean reflections at golden hour",
     },
     {
       icon: Heart,
-      title: "Handmade with Soul",
-      description: "Every piece is crafted with care, ensuring unique quality",
+      title: "Handcrafted Care",
+      description: "Every piece cherished and crafted with oceanic soul",
     },
   ];
 
@@ -52,21 +52,20 @@ export function BrandStory() {
               Our Story
             </motion.span>
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-light mb-6">
-              Where Nature Meets
+              Where Ocean Meets
               <br />
-              <span className="font-medium">Imagination</span>
+              <span className="font-medium">Elegance</span>
             </h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              At Aurum, our inspiration flows straight from the earth – think the organic 
-              twists of tree branches, the delicate veins of a leaf, or the hidden shimmer 
-              within a geode. We transform these natural wonders into wearable art, giving 
-              you that main character energy every single day.
+              At Aurum, our inspiration flows from the ethereal beauty of the sea – imagine dusky 
+              sunset beaches, the gentle flow of waves, and gold reflecting on ocean water. We 
+              capture these luminous moments into dainty, timeless jewelry, giving you that 
+              effortless luxury energy every single day.
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Each piece is a little bit of magic, designed to bring a touch of the 
-              fantastical to your everyday and your most epic moments. Whether you're 
-              hitting up a con, stepping into a photoshoot, or just living your best life, 
-              Aurum is your secret weapon.
+              Each piece is crafted with intention, designed to bring a touch of coastal elegance 
+              to your life. Whether you're serving looks, living your best moments, or just wanting 
+              to feel like the main character, Aurum is your golden moment made wearable.
             </p>
 
             <div className="space-y-4 mb-8">
@@ -110,8 +109,8 @@ export function BrandStory() {
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
               <motion.img
                 style={{ y: imageY }}
-                src={natureBackground}
-                alt="Nature inspiration"
+                src={oceanBackground}
+                alt="Ocean sunset inspiration"
                 className="absolute inset-0 w-full h-[120%] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
