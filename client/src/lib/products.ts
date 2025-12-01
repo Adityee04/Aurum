@@ -25,6 +25,16 @@ import heartSpike from "@assets/grunge_earring_3.jpeg";
 import scissorEarring from "@assets/grunge_earring_4.jpeg";
 import starHoop from "@assets/grunge_earring_5.jpeg";
 
+// Grunge Goth Ring Images
+import ornateRing from "@assets/grunge_ring_0.jpeg";
+import wingedRing from "@assets/grunge_ring_1.jpeg";
+import heartRing from "@assets/grunge_ring_2.jpeg";
+import scrollRing from "@assets/grunge_ring_3.jpeg";
+import shieldRing from "@assets/grunge_ring_4.jpeg";
+import crystalSpiderRing from "@assets/grunge_ring_5.jpeg";
+import redCrystalRing from "@assets/grunge_ring_6.jpeg";
+import silverRingSet from "@assets/grunge_ring_7.jpeg";
+
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
   starPendant, y2kAccessory, haloRing, infinityPendant,
@@ -46,6 +56,14 @@ const productImages: Record<string, string> = {
   "grunge_earrings_9": heartSpike,
   "grunge_earrings_10": scissorEarring,
   "grunge_earrings_11": starHoop,
+  "grunge_rings_12": ornateRing,
+  "grunge_rings_13": wingedRing,
+  "grunge_rings_14": heartRing,
+  "grunge_rings_15": scrollRing,
+  "grunge_rings_16": shieldRing,
+  "grunge_rings_17": crystalSpiderRing,
+  "grunge_rings_18": redCrystalRing,
+  "grunge_rings_19": silverRingSet,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
@@ -65,6 +83,16 @@ const uniqueProducts: any[] = [
   { category: "grunge", type: "earrings", name: "Heart Spike Chandelier", price: 920, desc: "Silver heart-shaped earrings with dangling metal spike accents" },
   { category: "grunge", type: "earrings", name: "Gothic Scissor Drop", price: 680, desc: "Antique silver scissor-shaped dangle earrings with ornate handles" },
   { category: "grunge", type: "earrings", name: "Star Chain Hoop", price: 780, desc: "Black metal hoop earrings with star and spike chain dangles" },
+
+  // GRUNGE GOTH - RINGS
+  { category: "grunge", type: "rings", name: "Gothic Cross Shield Ring", price: 1200, desc: "Ornate silver ring with intricate cross and gothic patterns" },
+  { category: "grunge", type: "rings", name: "Winged Hand Ring", price: 950, desc: "Sculptural ring featuring detailed feathered wings" },
+  { category: "grunge", type: "rings", name: "Dark Heart Statement Ring", price: 1100, desc: "Bold sculptural heart-shaped ring with gothic aesthetic" },
+  { category: "grunge", type: "rings", name: "Ornate Scroll Band Ring", price: 1350, desc: "Wide silver band ring with elaborate scrollwork details" },
+  { category: "grunge", type: "rings", name: "Shield Cross Ring", price: 1250, desc: "Protective shield-inspired ring with ornate cross motifs" },
+  { category: "grunge", type: "rings", name: "Red Crystal Spider Ring", price: 1050, desc: "Adjustable ring with dark red crystal accents and spider design" },
+  { category: "grunge", type: "rings", name: "Multistone Heart Ring Set", price: 1400, desc: "Stackable ring collection with red crystals and gothic symbols" },
+  { category: "grunge", type: "rings", name: "Silver Serpent Ring Set", price: 1500, desc: "Collection featuring snake, moon, dragon and winged rings in silver" },
 ];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => {
