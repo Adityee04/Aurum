@@ -12,7 +12,7 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { getAllCountries, getStatesByCountry, getCountryByCode } from 'country-state-city';
+import { Country, State } from 'country-state-city';
 
 const checkoutSchema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -148,7 +148,7 @@ export default function Checkout() {
   }, [searchString, clearCart, toast]);
 
   useEffect(() => {
-    const allCountries = getAllCountries();
+    const allCountries = Country.getAllCountries();
     const countryOptions = allCountries.map(country => ({
       label: country.name,
       value: country.name,
@@ -162,7 +162,7 @@ export default function Checkout() {
     const country = countries.find(c => c.value === countryName);
     if (country) {
       setSelectedCountryCode(country.isoCode);
-      const stateList = getStatesByCountry(country.isoCode);
+      const stateList = State.getStatesByCountry(country.isoCode);
       const stateOptions = stateList.map(state => ({
         label: state.name,
         value: state.name,
