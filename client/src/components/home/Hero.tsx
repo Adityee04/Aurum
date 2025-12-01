@@ -5,10 +5,7 @@ import { ArrowDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { gsap } from "gsap";
 
-import leafNecklace from "@assets/generated_images/nature-inspired_gold_leaf_necklace.png";
-import branchEarrings from "@assets/generated_images/organic_branch_wire_earrings.png";
-import geodeRing from "@assets/generated_images/geode_crystal_statement_ring.png";
-import heroBackground from "@assets/stock_images/nature_background_mo_e122ce46.jpg";
+import heroBackground from "@assets/generated_images/elegant_ocean_luxury_background.png";
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -54,38 +51,35 @@ export function Hero() {
         style={{ y: backgroundY }}
         className="absolute inset-0 z-0"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-background z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-white/5 to-white/0 z-10" />
         <img
           src={heroBackground}
-          alt="Nature background"
+          alt="Ocean luxury background"
           className="w-full h-full object-cover scale-110"
         />
       </motion.div>
 
+      {/* Elegant floating gold accent orbs */}
       <motion.div
-        className="absolute top-20 left-[10%] w-24 h-24 md:w-32 md:h-32 z-20"
+        className="absolute top-16 left-[8%] w-3 h-3 rounded-full bg-gold-400/60 z-20"
         animate={{
-          y: [0, -20, 0],
-          rotate: [0, 5, 0],
+          y: [0, -30, 0],
+          opacity: [0.3, 0.8, 0.3],
+          scale: [1, 1.2, 1],
         }}
         transition={{
-          duration: 6,
+          duration: 8,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-      >
-        <img
-          src={leafNecklace}
-          alt="Floating jewelry"
-          className="w-full h-full object-contain drop-shadow-2xl"
-        />
-      </motion.div>
+      />
 
       <motion.div
-        className="absolute bottom-32 right-[8%] w-20 h-20 md:w-28 md:h-28 z-20"
+        className="absolute bottom-32 right-[12%] w-2 h-2 rounded-full bg-gold-300/50 z-20"
         animate={{
-          y: [0, -15, 0],
-          rotate: [0, -3, 0],
+          y: [0, -25, 0],
+          opacity: [0.2, 0.7, 0.2],
+          scale: [1, 1.3, 1],
         }}
         transition={{
           duration: 7,
@@ -93,33 +87,22 @@ export function Hero() {
           ease: "easeInOut",
           delay: 1,
         }}
-      >
-        <img
-          src={branchEarrings}
-          alt="Floating earrings"
-          className="w-full h-full object-contain drop-shadow-2xl"
-        />
-      </motion.div>
+      />
 
       <motion.div
-        className="absolute top-1/3 right-[15%] w-16 h-16 md:w-24 md:h-24 z-20"
+        className="absolute top-1/3 right-[10%] w-2.5 h-2.5 rounded-full bg-gold-200/40 z-20"
         animate={{
-          y: [0, -25, 0],
-          rotate: [0, 8, 0],
+          y: [0, -35, 0],
+          opacity: [0.25, 0.6, 0.25],
+          scale: [1, 1.15, 1],
         }}
         transition={{
-          duration: 8,
+          duration: 9,
           repeat: Infinity,
           ease: "easeInOut",
           delay: 2,
         }}
-      >
-        <img
-          src={geodeRing}
-          alt="Floating ring"
-          className="w-full h-full object-contain drop-shadow-2xl"
-        />
-      </motion.div>
+      />
 
       <motion.div
         style={{ y: contentY, opacity }}
@@ -158,8 +141,7 @@ export function Hero() {
         </h1>
 
         <p className="hero-subtitle text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-4">
-          Handmade jewelry inspired by nature's magic, designed for your 
-          self-expression and style
+          Ethereal, dainty handmade jewelry crafted for those who serve elegance and grace
         </p>
 
         <p className="hero-slogan font-display text-xl md:text-2xl italic text-gold-300 mb-8">
