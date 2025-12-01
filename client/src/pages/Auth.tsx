@@ -401,20 +401,19 @@ export default function Auth() {
                 </Button>
               </motion.form>
 
-              {/* Google Auth Button */}
+              {/* Google Auth Button - Coming Soon */}
               <div className="mt-4 pt-4 border-t">
+                <p className="text-xs text-muted-foreground text-center mb-3">Other login options</p>
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full"
-                  onClick={handleGoogleLogin}
-                  disabled={googleLoading}
+                  className="w-full opacity-60"
+                  disabled
                   data-testid="button-google-auth"
                 >
                   <SiGoogle className="w-4 h-4 mr-2" />
-                  {googleLoading ? "Loading..." : "Continue with Google"}
+                  Continue with Google (Setup Required)
                 </Button>
-                <div id="google-signin-button" className="mt-2" />
               </div>
             </>
           )}
