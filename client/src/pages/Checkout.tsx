@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link, useSearch } from "wouter";
-import { ArrowLeft, CreditCard, Truck, Check, ShoppingBag } from "lucide-react";
+import { ArrowLeft, CreditCard, Truck, Check, ShoppingBag, Download } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,6 +13,7 @@ import { formatPrice } from "@/lib/products";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import html2canvas from 'html2canvas';
 
 const checkoutSchema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -68,10 +69,12 @@ const INDIAN_STATES = [
 export default function Checkout() {
   const [isLoading, setIsLoading] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [orderData, setOrderData] = useState<any>(null);
   const [checkingPayment, setCheckingPayment] = useState(false);
   const { items, getTotalPrice, clearCart } = useCart();
   const searchString = useSearch();
   const { toast } = useToast();
+  const receiptRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(searchString);
@@ -150,11 +153,12 @@ export default function Checkout() {
       const result = await response.json();
 
       if (result.success) {
+        setOrderData(result.order);
         setOrderPlaced(true);
         clearCart();
         toast({
           title: "Order placed!",
-          description: "Thank you for your order. You'll receive a confirmation email soon.",
+          description: "Your order has been confirmed. Download your receipt below.",
         });
       } else {
         toast({
@@ -174,31 +178,148 @@ export default function Checkout() {
     }
   };
 
-  if (orderPlaced) {
+  const handleDownloadReceipt = async () => {
+    if (!receiptRef.current) return;
+    try {
+      const canvas = await html2canvas(receiptRef.current, { backgroundColor: '#ffffff', scale: 2 });
+      const image = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = image;
+      link.download = `receipt-${orderData?.id.substring(0, 8) || 'order'}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Error downloading receipt:', error);
+      toast({ title: "Error", description: "Failed to download receipt", variant: "destructive" });
+    }
+  };
+
+  if (orderPlaced && orderData) {
+    const subtotal = orderData.items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
+    const total = orderData.totalAmount;
+    const shipping = total - subtotal;
+
     return (
       <motion.main
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="min-h-screen pt-20 flex items-center justify-center"
+        className="min-h-screen pt-20 pb-20 flex items-center justify-center"
       >
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="text-center max-w-md mx-auto px-4"
+          className="w-full max-w-2xl mx-auto px-4"
         >
-          <div className="w-24 h-24 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6">
-            <Check className="w-12 h-12 text-green-500" />
+          <div className="text-center mb-8">
+            <div className="w-24 h-24 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6">
+              <Check className="w-12 h-12 text-green-500" />
+            </div>
+            <h1 className="font-serif text-3xl font-medium mb-2">Order Confirmed!</h1>
+            <p className="text-sm text-muted-foreground mb-2">
+              Order ID: <span className="font-semibold text-foreground">#{orderData.id.substring(0, 8).toUpperCase()}</span>
+            </p>
           </div>
-          <h1 className="font-serif text-3xl font-medium mb-4">Order Confirmed!</h1>
-          <p className="text-muted-foreground mb-8">
-            Thank you for your purchase. Your order has been received and you'll 
-            receive a confirmation email shortly.
-          </p>
-          <Button asChild>
-            <Link href="/shop" data-testid="link-continue-shopping">
-              Continue Shopping
-            </Link>
-          </Button>
+
+          <div ref={receiptRef} className="bg-white border-2 border-muted rounded-lg p-8 mb-8">
+            <div className="text-center mb-6 pb-6 border-b-2 border-muted">
+              <h2 className="text-2xl font-bold text-amber-600">Au</h2>
+              <p className="text-sm font-semibold">AURUM HANDMADE JEWELRY</p>
+              <p className="text-xs text-muted-foreground">Beachy Ocean Aesthetic</p>
+            </div>
+
+            <h3 className="font-bold text-lg mb-4">ORDER RECEIPT</h3>
+
+            <div className="grid grid-cols-3 gap-4 mb-6 text-sm">
+              <div>
+                <p className="font-semibold text-amber-600">Order ID</p>
+                <p>#{orderData.id.substring(0, 8).toUpperCase()}</p>
+              </div>
+              <div>
+                <p className="font-semibold text-amber-600">Date</p>
+                <p>{new Date(orderData.createdAt).toLocaleDateString('en-IN')}</p>
+              </div>
+              <div>
+                <p className="font-semibold text-amber-600">Status</p>
+                <p className="text-green-600 font-semibold">{orderData.status.toUpperCase()}</p>
+              </div>
+            </div>
+
+            <div className="mb-6 pb-6 border-b border-muted text-sm">
+              <p className="font-semibold mb-2">Customer</p>
+              <p>{orderData.customerName}</p>
+              <p className="text-muted-foreground">{orderData.customerEmail}</p>
+            </div>
+
+            <div className="mb-6 pb-6 border-b border-muted text-sm">
+              <p className="font-semibold mb-2">Shipping Address</p>
+              <p className="whitespace-pre-wrap text-xs">{orderData.shippingAddress}</p>
+            </div>
+
+            <div className="mb-6">
+              <p className="font-semibold mb-3">Items</p>
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-muted">
+                    <th className="text-left py-2">Product</th>
+                    <th className="text-center py-2">Qty</th>
+                    <th className="text-right py-2">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orderData.items.map((item: any, idx: number) => (
+                    <tr key={idx} className="border-b border-muted">
+                      <td className="py-2">{item.name}</td>
+                      <td className="text-center py-2">x{item.quantity}</td>
+                      <td className="text-right py-2">₹{((item.price * item.quantity) / 100).toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="bg-amber-50 p-4 rounded mb-6">
+              <div className="flex justify-between mb-2">
+                <span>Subtotal:</span>
+                <span>₹{(subtotal / 100).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between mb-3 pb-3 border-b border-muted">
+                <span>Shipping:</span>
+                <span>₹{(shipping / 100).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between font-bold text-lg text-amber-600">
+                <span>TOTAL:</span>
+                <span>₹{(total / 100).toFixed(2)}</span>
+              </div>
+            </div>
+
+            <div className="bg-blue-50 border-l-4 border-blue-400 p-3 text-sm mb-6">
+              <p className="font-semibold">Payment Method</p>
+              <p>Cash on Delivery (COD)</p>
+              <p className="text-xs text-muted-foreground">Payment will be collected at delivery</p>
+            </div>
+
+            <div className="text-center text-xs text-muted-foreground pt-6 border-t border-muted">
+              <p>Thank you for your order!</p>
+              <p>www.aurum-jewelry.com | support@aurum.com</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 justify-center">
+            <Button 
+              onClick={handleDownloadReceipt}
+              data-testid="button-download-receipt"
+              className="gap-2"
+            >
+              <Download className="w-4 h-4" />
+              Download Receipt (PNG)
+            </Button>
+            <Button variant="outline" asChild>
+              <Link href="/shop" data-testid="link-continue-shopping">
+                Continue Shopping
+              </Link>
+            </Button>
+          </div>
         </motion.div>
       </motion.main>
     );

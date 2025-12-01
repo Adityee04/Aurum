@@ -4,7 +4,6 @@ import { storage } from "./storage";
 import { insertOrderSchema, insertContactInquirySchema } from "@shared/schema";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 import { registerAuthRoutes } from "./authRoutes";
-import { sendOrderConfirmationEmail } from "./emailService";
 import { z } from "zod";
 
 export async function registerRoutes(
@@ -35,23 +34,9 @@ export async function registerRoutes(
         status: "confirmed",
       });
 
-      // Send order confirmation email
-      try {
-        await sendOrderConfirmationEmail({
-          customerName: order.customerName,
-          customerEmail: order.customerEmail,
-          orderId: order.id,
-          items: order.items,
-          totalAmount: order.totalAmount,
-          shippingAddress: order.shippingAddress,
-        });
-      } catch (emailError) {
-        console.error("Failed to send email but order created:", emailError);
-      }
-
       res.json({ 
         order, 
-        success: true 
+        success: true
       });
     } catch (error) {
       console.error("Error creating order:", error);
