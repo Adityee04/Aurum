@@ -1,44 +1,50 @@
 // SendGrid email service - Uses Replit's SendGrid connector
 import sgMail from '@sendgrid/mail';
 
-let connectionSettings: any;
-
-async function getCredentials() {
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  const xReplitToken = process.env.REPL_IDENTITY
-    ? 'repl ' + process.env.REPL_IDENTITY
-    : process.env.WEB_REPL_RENEWAL
-    ? 'depl ' + process.env.WEB_REPL_RENEWAL
-    : null;
-
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
-  }
-
-  connectionSettings = await fetch(
-    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=sendgrid',
-    {
-      headers: {
-        'Accept': 'application/json',
-        'X_REPLIT_TOKEN': xReplitToken
-      }
-    }
-  ).then(res => res.json()).then(data => data.items?.[0]);
-
-  if (!connectionSettings || (!connectionSettings.settings.api_key || !connectionSettings.settings.from_email)) {
-    throw new Error('SendGrid not connected');
-  }
-  return { apiKey: connectionSettings.settings.api_key, email: connectionSettings.settings.from_email };
-}
-
-// Never cache this client - access tokens expire
 async function getUncachableSendGridClient() {
-  const { apiKey, email } = await getCredentials();
-  sgMail.setApiKey(apiKey);
-  return {
-    client: sgMail,
-    fromEmail: email
-  };
+  try {
+    const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME || 'api.replit.com';
+    const replitToken = process.env.REPL_IDENTITY || process.env.WEB_REPL_RENEWAL;
+    
+    if (!replitToken) {
+      console.error('No Replit token found');
+      throw new Error('Replit token not available');
+    }
+
+    const tokenHeader = process.env.REPL_IDENTITY ? 'repl ' + process.env.REPL_IDENTITY : 'depl ' + process.env.WEB_REPL_RENEWAL;
+    
+    const response = await fetch(
+      `https://${hostname}/api/v2/connection?include_secrets=true&connector_names=sendgrid`,
+      {
+        headers: {
+          'Accept': 'application/json',
+          'X-Replit-Token': tokenHeader
+        }
+      }
+    );
+
+    if (!response.ok) {
+      console.error(`Failed to fetch SendGrid connection: ${response.status}`);
+      throw new Error('Failed to fetch SendGrid credentials');
+    }
+
+    const data = await response.json();
+    const connection = data.items?.[0];
+
+    if (!connection?.settings?.api_key || !connection?.settings?.from_email) {
+      console.error('SendGrid connection missing api_key or from_email', { connection });
+      throw new Error('SendGrid not properly configured');
+    }
+
+    sgMail.setApiKey(connection.settings.api_key);
+    return {
+      client: sgMail,
+      fromEmail: connection.settings.from_email
+    };
+  } catch (error) {
+    console.error('Error getting SendGrid client:', error);
+    throw error;
+  }
 }
 
 export interface OrderConfirmationData {
@@ -52,6 +58,7 @@ export interface OrderConfirmationData {
 
 export async function sendOrderConfirmationEmail(data: OrderConfirmationData) {
   try {
+    console.log('Attempting to send order confirmation email to:', data.customerEmail);
     const { client, fromEmail } = await getUncachableSendGridClient();
 
     const itemsHtml = data.items
@@ -170,10 +177,11 @@ export async function sendOrderConfirmationEmail(data: OrderConfirmationData) {
       html: htmlContent,
     };
 
+    console.log('Sending email with from:', fromEmail);
     await client.send(msg);
-    console.log(`Order confirmation email sent to ${data.customerEmail}`);
+    console.log(`✓ Order confirmation email sent to ${data.customerEmail}`);
   } catch (error) {
     console.error('Failed to send order confirmation email:', error);
-    throw error;
+    // Don't throw - allow order to proceed even if email fails
   }
 }
