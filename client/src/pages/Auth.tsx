@@ -73,6 +73,12 @@ export default function Auth() {
         if (data.requiresVerification) {
           if (method === "phone") setShowOTPVerification(true);
           toast({ title: "Success", description: "Check your phone/email for verification" });
+        } else {
+          // Signup successful, redirect to home with user ID
+          localStorage.setItem("userId", data.user.id);
+          localStorage.setItem("user", JSON.stringify(data.user));
+          toast({ title: "Welcome!", description: `Account created successfully, ${data.user.firstName}!` });
+          setLocation("/");
         }
       } else {
         // Login
