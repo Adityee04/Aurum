@@ -65,7 +65,7 @@ const SearchableDropdown = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full px-3 py-2 border border-input rounded-md bg-background text-left flex items-center justify-between hover:bg-accent data-testid={testId}"
+        className="w-full px-3 py-2 border border-input rounded-md bg-background text-left flex items-center justify-between hover:bg-accent"
         data-testid={testId}
       >
         <span className="text-sm">{selectedOption?.label || `Select ${label}`}</span>
@@ -73,31 +73,45 @@ const SearchableDropdown = ({
       </button>
       
       {open && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-input rounded-md shadow-lg z-50">
-          <Input
-            placeholder={`Search ${label}...`}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="border-0 border-b rounded-none m-2 w-[calc(100%-1rem)]"
-            autoFocus
+        <>
+          <div 
+            className="fixed inset-0 z-40"
+            onClick={() => setOpen(false)}
           />
-          <div className="max-h-60 overflow-y-auto">
-            {filtered.map(opt => (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => {
-                  onChange(opt.value);
-                  setOpen(false);
-                  setSearch("");
-                }}
-                className="w-full px-3 py-2 text-left text-sm hover:bg-accent block"
-              >
-                {opt.label}
-              </button>
-            ))}
+          <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-input rounded-md shadow-lg z-50">
+            <Input
+              placeholder={`Search ${label}...`}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="border-0 border-b rounded-none m-2 w-[calc(100%-1rem)]"
+              autoFocus
+            />
+            <div className="max-h-60 overflow-y-auto">
+              {filtered.length > 0 ? (
+                filtered.map(opt => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onChange(opt.value);
+                      setOpen(false);
+                      setSearch("");
+                    }}
+                    className="w-full px-3 py-2 text-left text-sm hover:bg-accent block text-left"
+                  >
+                    {opt.label}
+                  </button>
+                ))
+              ) : (
+                <div className="px-3 py-2 text-sm text-muted-foreground">
+                  No options found
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   );
