@@ -9,12 +9,30 @@ import y2kAccessory from "@assets/generated_images/celestial_gold_charm_anklet.p
 import haloRing from "@assets/generated_images/pearl_halo_gold_ring.png";
 import infinityPendant from "@assets/generated_images/gold_infinity_pearl_pendant.png";
 
+// Grunge Goth Necklace Images
+import corsetChoker from "@assets/download (8)_1764597289702.jpeg";
+import wingsCross from "@assets/Depop Women's Jewelry_1764597289703.jpeg";
+import batWing from "@assets/M_1764597440393.jpeg";
+import stoneNecklace from "@assets/download (9)_1764597440394.jpeg";
+import bowChoker from "@assets/@𝐬𝐮𝐠𝐚_𝐧_𝐜𝐫𝐞𝐚𝐦 ♡_1764597440394.jpeg";
+import gardenChain from "@assets/Jewellery Department _ Good morning! The sun is shining, the birds are singing, and we're… spending the morning inside with a whole sale's worth of jewellery to… _ Instagram_1764597440395.jpeg";
+
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
   starPendant, y2kAccessory, haloRing, infinityPendant,
 ];
 
 const getImage = (index: number) => defaultImages[index % defaultImages.length];
+
+// Product image mapping
+const productImages: Record<string, string> = {
+  "grunge_necklace_0": corsetChoker,
+  "grunge_necklace_1": wingsCross,
+  "grunge_necklace_2": batWing,
+  "grunge_necklace_3": stoneNecklace,
+  "grunge_necklace_4": bowChoker,
+  "grunge_necklace_5": gardenChain,
+};
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
 const uniqueProducts: any[] = [
@@ -27,18 +45,22 @@ const uniqueProducts: any[] = [
   { category: "grunge", type: "necklace", name: "Shadow Garden Chain", price: 1300, desc: "Multi-strand silver ornate necklace with gothic geometric patterns" },
 ];
 
-export const products: Product[] = uniqueProducts.map((p, idx) => ({
-  id: `prod_${p.category}_${p.type}_${idx}`,
-  name: p.name,
-  description: p.desc,
-  price: p.price,
-  images: [getImage(idx)],
-  category: p.category as AestheticCategory,
-  productType: p.type as ProductType,
-  inStock: true,
-  featured: idx < 5,
-  priceId: `price_${idx}`,
-}));
+export const products: Product[] = uniqueProducts.map((p, idx) => {
+  const imageKey = `${p.category}_${p.type}_${idx}`;
+  const customImage = productImages[imageKey];
+  return {
+    id: `prod_${p.category}_${p.type}_${idx}`,
+    name: p.name,
+    description: p.desc,
+    price: p.price,
+    images: [customImage || getImage(idx)],
+    category: p.category as AestheticCategory,
+    productType: p.type as ProductType,
+    inStock: true,
+    featured: idx < 5,
+    priceId: `price_${idx}`,
+  };
+});
 
 export const getProductById = (id: string): Product | undefined => {
   return products.find(p => p.id === id);
