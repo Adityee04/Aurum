@@ -41,7 +41,6 @@ import skullStudBracelet from "@assets/grunge_bracelet_1.jpeg";
 import blackBraidedBracelet from "@assets/grunge_bracelet_2.jpeg";
 import studSpikedBracelet from "@assets/grunge_bracelet_3.jpeg";
 import yinYangCrossBracelet from "@assets/grunge_bracelet_4.jpeg";
-import scorpionBeadBracelet from "@assets/grunge_bracelet_5.jpeg";
 
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
@@ -77,7 +76,6 @@ const productImages: Record<string, string> = {
   "grunge_bracelets_22": blackBraidedBracelet,
   "grunge_bracelets_23": studSpikedBracelet,
   "grunge_bracelets_24": yinYangCrossBracelet,
-  "grunge_bracelets_25": scorpionBeadBracelet,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
@@ -114,7 +112,6 @@ const uniqueProducts: any[] = [
   { category: "grunge", type: "bracelets", name: "Black Braided Charm Bracelet", price: 780, desc: "Braided black leather with skull and spike charm details" },
   { category: "grunge", type: "bracelets", name: "Pyramid Stud Leather Bracelet", price: 1050, desc: "Multiple black leather bands with cross and pyramid studs" },
   { category: "grunge", type: "bracelets", name: "Yin Yang Cross Charm Bracelet", price: 920, desc: "Black cord bracelets with yin-yang circle and gothic cross charms" },
-  { category: "grunge", type: "bracelets", name: "Scorpion Bead Bracelet", price: 1100, desc: "Black beaded and oval bracelet set with scorpion and cross design" },
 ];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => {
