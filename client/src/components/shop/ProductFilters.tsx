@@ -10,10 +10,10 @@ const productTypeLabels: Record<ProductType, string> = {
   earrings: "Earrings",
   ring: "Rings",
   bracelet: "Bracelets",
-  "hair-accessory": "Hair Accessories",
   headpiece: "Headpieces",
   brooch: "Brooches",
   anklet: "Anklets",
+  shades: "Shades",
 };
 
 interface ProductFiltersProps {
