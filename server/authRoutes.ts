@@ -180,4 +180,44 @@ export function registerAuthRoutes(app: Express) {
       res.status(500).json({ error: "Failed to update notification" });
     }
   });
+
+  // Google OAuth Login
+  app.post("/api/auth/google", async (req, res) => {
+    try {
+      const { googleId, email, firstName, lastName, profileImageUrl } = req.body;
+
+      if (!googleId || !email) {
+        return res.status(400).json({ error: "Missing required Google data" });
+      }
+
+      // Try to find existing user by Google ID
+      let user = await storage.getUserByGoogleId(googleId);
+
+      if (!user) {
+        // Try to find by email
+        user = await storage.getUserByEmail(email);
+        
+        if (!user) {
+          // Create new user
+          user = await storage.createUser({
+            email,
+            googleId,
+            firstName,
+            lastName,
+            profileImageUrl,
+            emailVerified: true,
+          });
+        } else {
+          // Link Google ID to existing user
+          // For now, we'll just use the existing user
+        }
+      }
+
+      // Return session token
+      res.json({ user, sessionToken: user.id });
+    } catch (error) {
+      console.error("Google auth error:", error);
+      res.status(500).json({ error: "Google login failed" });
+    }
+  });
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import { Mail, Phone, LogIn, UserPlus } from "lucide-react";
@@ -11,12 +11,30 @@ import { SiGoogle } from "react-icons/si";
 type AuthMode = "login" | "signup";
 type AuthMethod = "email" | "phone" | "google";
 
+declare global {
+  interface Window {
+    google: any;
+  }
+}
+
 export default function Auth() {
   const [mode, setMode] = useState<AuthMode>("login");
   const [method, setMethod] = useState<AuthMethod>("email");
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const [, setLocation] = useLocation();
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  useEffect(() => {
+    // Load Google Sign-In script
+    const script = document.createElement("script");
+    script.src = "https://accounts.google.com/gsi/client";
+    script.async = true;
+    document.head.appendChild(script);
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, []);
 
   // Form states
   const [email, setEmail] = useState("");
@@ -126,11 +144,67 @@ export default function Auth() {
   };
 
   const handleGoogleLogin = async () => {
+    setGoogleLoading(true);
     try {
-      // Redirect to Google OAuth endpoint
-      window.location.href = "/api/auth/google";
+      if (!window.google) {
+        toast({ title: "Error", description: "Google Sign-In not loaded", variant: "destructive" });
+        return;
+      }
+
+      window.google.accounts.id.initialize({
+        client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID || "YOUR_GOOGLE_CLIENT_ID",
+        callback: async (response: any) => {
+          try {
+            // Decode the JWT to get user info
+            const base64Url = response.credential.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map((c) => {
+              return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            
+            const data = JSON.parse(jsonPayload);
+
+            // Send to backend
+            const res = await fetch("/api/auth/google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                googleId: data.sub,
+                email: data.email,
+                firstName: data.given_name || "",
+                lastName: data.family_name || "",
+                profileImageUrl: data.picture,
+              }),
+            });
+
+            const result = await res.json();
+            if (!res.ok) {
+              toast({ title: "Error", description: result.error, variant: "destructive" });
+              return;
+            }
+
+            localStorage.setItem("userId", result.sessionToken);
+            localStorage.setItem("user", JSON.stringify(result.user));
+            setLocation("/");
+          } catch (error) {
+            console.error("Google callback error:", error);
+            toast({ title: "Error", description: "Failed to process Google login", variant: "destructive" });
+          }
+        },
+      });
+
+      window.google.accounts.id.renderButton(
+        document.getElementById("google-signin-button"),
+        { theme: "outline", size: "large", width: "100%" }
+      );
+
+      // Trigger the One Tap UI
+      window.google.accounts.id.prompt();
     } catch (error) {
+      console.error("Google login error:", error);
       toast({ title: "Error", description: "Google login failed", variant: "destructive" });
+    } finally {
+      setGoogleLoading(false);
     }
   };
 
@@ -334,11 +408,13 @@ export default function Auth() {
                   variant="outline"
                   className="w-full"
                   onClick={handleGoogleLogin}
+                  disabled={googleLoading}
                   data-testid="button-google-auth"
                 >
                   <SiGoogle className="w-4 h-4 mr-2" />
-                  Continue with Google
+                  {googleLoading ? "Loading..." : "Continue with Google"}
                 </Button>
+                <div id="google-signin-button" className="mt-2" />
               </div>
             </>
           )}
