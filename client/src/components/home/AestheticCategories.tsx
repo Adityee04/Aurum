@@ -1,21 +1,20 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "wouter";
-import { categoryLabels, categoryDescriptions } from "@/lib/products";
 import type { AestheticCategory } from "@shared/schema";
 
-import grungeNecklace from "@assets/generated_images/grunge_chunky_chain_necklace.png";
-import y2kClips from "@assets/generated_images/y2k_butterfly_hair_clips.png";
-import girlyNecklace from "@assets/generated_images/girly_pop_heart_necklace.png";
-import bohoBracelet from "@assets/generated_images/boho_charm_layered_bracelet.png";
-import fairyTiara from "@assets/generated_images/fairy_tiara_headpiece.png";
+import serpentRing from "@assets/generated_images/elegant_gold_serpent_ring.png";
+import starPendant from "@assets/generated_images/gold_star_pendant_necklace.png";
+import haloRing from "@assets/generated_images/pearl_halo_gold_ring.png";
+import infinityPendant from "@assets/generated_images/gold_infinity_pearl_pendant.png";
+import pearlNecklace from "@assets/generated_images/elegant_pearl_necklace.png";
 
-const aesthetics: { category: AestheticCategory; image: string; color: string }[] = [
-  { category: "grunge", image: grungeNecklace, color: "from-zinc-900/80 to-zinc-800/60" },
-  { category: "y2k", image: y2kClips, color: "from-pink-500/80 to-purple-500/60" },
-  { category: "girly-pop", image: girlyNecklace, color: "from-rose-400/80 to-pink-300/60" },
-  { category: "boho", image: bohoBracelet, color: "from-amber-600/80 to-orange-500/60" },
-  { category: "cottagecore", image: fairyTiara, color: "from-green-600/80 to-emerald-500/60" },
+const aesthetics: { category: AestheticCategory; image: string; color: string; title: string; desc: string }[] = [
+  { category: "grunge", image: serpentRing, color: "from-slate-900/70 to-slate-800/50", title: "Grunge Goth", desc: "Edgy curves. Dark vibes. Main character energy." },
+  { category: "y2k", image: starPendant, color: "from-slate-700/70 to-slate-600/50", title: "Y2K Revival", desc: "Celestial moments. Nostalgia meets now." },
+  { category: "girly-pop", image: haloRing, color: "from-slate-600/70 to-slate-500/50", title: "Girly Pop", desc: "Pearl perfection. Serving looks." },
+  { category: "boho", image: infinityPendant, color: "from-slate-700/70 to-slate-600/50", title: "Boho Wanderer", desc: "Infinite grace. Ethereal flow." },
+  { category: "cottagecore", image: pearlNecklace, color: "from-slate-800/70 to-slate-700/50", title: "Cottagecore Dream", desc: "Timeless elegance. Enchanted luxe." },
 ];
 
 export function AestheticCategories() {
@@ -35,16 +34,16 @@ export function AestheticCategories() {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ delay: 0.2 }}
-            className="inline-block text-sm uppercase tracking-widest text-primary font-medium mb-4"
+            className="inline-block text-sm uppercase tracking-widest text-gold-500 font-medium mb-4"
           >
-            Your Vibe, Your Style
+            For Every Vibe
           </motion.span>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-light mb-4">
-            Serving Every Aesthetic
+            Find Your Gold
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            No matter your vibe, Aurum has something that screams "you." 
-            From grunge to cottagecore, we've got you covered.
+            Whether you're grunge-coded or cottagecore-dreaming, our collections celebrate 
+            every side of you. Elegant jewelry that matches your energy.
           </p>
         </motion.div>
 
@@ -63,18 +62,18 @@ export function AestheticCategories() {
                   whileTap={{ scale: 0.98 }}
                   data-testid={`category-${aesthetic.category}`}
                 >
-                  <div className={`absolute inset-0 bg-gradient-to-t ${aesthetic.color} z-10 group-hover:opacity-90 transition-opacity`} />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${aesthetic.color} z-10 group-hover:opacity-80 transition-opacity`} />
                   <img
                     src={aesthetic.image}
-                    alt={categoryLabels[aesthetic.category]}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    alt={aesthetic.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 z-20 flex flex-col justify-end p-4 text-white">
                     <h3 className="font-serif text-lg md:text-xl font-medium mb-1">
-                      {categoryLabels[aesthetic.category]}
+                      {aesthetic.title}
                     </h3>
-                    <p className="text-xs md:text-sm text-white/80 line-clamp-2">
-                      {categoryDescriptions[aesthetic.category]}
+                    <p className="text-xs md:text-sm text-white/85 line-clamp-2">
+                      {aesthetic.desc}
                     </p>
                   </div>
                 </motion.div>
