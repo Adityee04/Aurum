@@ -40,12 +40,12 @@ const productImages: Record<string, string> = {
   "grunge_necklace_3": stoneNecklace,
   "grunge_necklace_4": bowChoker,
   "grunge_necklace_5": gardenChain,
-  "grunge_earrings_0": skullCameo,
-  "grunge_earrings_1": spiderEarring,
-  "grunge_earrings_2": goldCircle,
-  "grunge_earrings_3": heartSpike,
-  "grunge_earrings_4": scissorEarring,
-  "grunge_earrings_5": starHoop,
+  "grunge_earrings_6": skullCameo,
+  "grunge_earrings_7": spiderEarring,
+  "grunge_earrings_8": goldCircle,
+  "grunge_earrings_9": heartSpike,
+  "grunge_earrings_10": scissorEarring,
+  "grunge_earrings_11": starHoop,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
