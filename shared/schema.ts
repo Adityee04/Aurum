@@ -12,7 +12,8 @@ export const aestheticCategories = [
   "cottagecore",
   "formal",
   "casual",
-  "edgy"
+  "edgy",
+  "shades"
 ] as const;
 
 export type AestheticCategory = typeof aestheticCategories[number];
@@ -23,11 +24,9 @@ export const productTypes = [
   "earrings",
   "ring",
   "bracelet",
-  "hair-accessory",
   "headpiece",
   "brooch",
-  "anklet",
-  "shades"
+  "anklet"
 ] as const;
 
 export type ProductType = typeof productTypes[number];

@@ -77,6 +77,7 @@ export const categoryLabels: Record<AestheticCategory, string> = {
   formal: "Formal & Chic",
   casual: "Casual Cool",
   edgy: "Edgy Expression",
+  shades: "Shades",
 };
 
 export const categoryDescriptions: Record<AestheticCategory, string> = {
@@ -88,4 +89,5 @@ export const categoryDescriptions: Record<AestheticCategory, string> = {
   formal: "Sophisticated pieces for elegant moments",
   casual: "Effortless additions for everyday style",
   edgy: "Unleash your unique edge and attitude",
+  shades: "Sunglasses with style and personality",
 };
