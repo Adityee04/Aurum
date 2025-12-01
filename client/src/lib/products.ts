@@ -9,269 +9,163 @@ import y2kAccessory from "@assets/generated_images/celestial_gold_charm_anklet.p
 import haloRing from "@assets/generated_images/pearl_halo_gold_ring.png";
 import infinityPendant from "@assets/generated_images/gold_infinity_pearl_pendant.png";
 
-// Sample images for all products
 const defaultImages = [
-  pearlNecklace,
-  goldEarrings,
-  serpentRing,
-  pearlBracelet,
-  starPendant,
-  y2kAccessory,
-  haloRing,
-  infinityPendant,
+  pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
+  starPendant, y2kAccessory, haloRing, infinityPendant,
 ];
 
-const getRandomImage = () => defaultImages[Math.floor(Math.random() * defaultImages.length)];
+const getImage = (index: number) => defaultImages[index % defaultImages.length];
 
-// Product name generators for each category and type
-const productNames = {
-  grunge: {
-    necklace: [
-      "Shadow Serpent Chain", "Obsidian Gaze Pendant", "Midnight Chord Necklace", "Dark Mystique Strand",
-      "Gothic Pearl String", "Raven Wing Pendant", "Noir Elegance Chain", "Moody Depths Necklace",
-      "Shadowy Luxe Strand", "Mystic Dark Chain", "Black Pearl Cascade", "Edgy Silk Drape",
-      "Shadowed Grace Necklace", "Gothic Whisper Chain", "Midnight Luxe Strand", "Dark Star Pendant",
-      "Obsidian Flow Necklace", "Raven Grace Chain", "Noir Soul Pendant", "Moody Luxe String",
-    ],
-    ring: [
-      "Serpent Twist Ring", "Dark Crown", "Noir Statement Ring", "Mystique Band",
-      "Shadow Embrace Ring", "Edgy Gothic Ring", "Dark Pearl Ring", "Mystic Stone Band",
-      "Black Moon Ring", "Gothic Whisper Ring", "Shadowed Crown", "Noir Dream Ring",
-      "Dark Luxe Band", "Serpent Goddess Ring", "Midnight Statement", "Moody Crown Ring",
-      "Obsidian Peak Ring", "Raven's Nest Band", "Edgy Pearl Ring", "Shadow Queen",
-    ],
-    earrings: [
-      "Raven Drop Earrings", "Dark Cascade", "Gothic Pearl Drops", "Noir Statement Earrings",
-      "Shadowed Luxe Drops", "Midnight Chain Earrings", "Dark Angel Wings", "Mystic Stone Drops",
-      "Black Silk Earrings", "Gothic Dangle", "Edgy Pearl Drops", "Shadow Crown Earrings",
-      "Noir Luxe Chandelier", "Dark Star Drops", "Mystic Whisper", "Midnight Pearl Earrings",
-      "Shadowed Grace", "Raven's Song Drops", "Dark Elegance", "Gothic Shimmer",
-    ],
-    bracelet: [
-      "Shadow Chain Wrap", "Dark Luxe Cuff", "Noir Pearl Bracelet", "Gothic Link Band",
-      "Midnight Chain Bracelet", "Edgy Stone Wrap", "Mystic Pearl Cuff", "Raven Wing Band",
-      "Shadowed Grace Wrap", "Dark Elegance Chain", "Black Pearl Link", "Gothic Soul Band",
-      "Noir Dream Bracelet", "Shadow King Cuff", "Mystique Chain Wrap", "Dark Crown Jewel",
-    ],
-    anklet: [
-      "Midnight Foot Chain", "Dark Luxe Anklet", "Shadow Pearl String", "Gothic Ankle Chain",
-      "Noir Dainty Link", "Edgy Dark Strand", "Mystic Pearl Anklet", "Raven Charm Chain",
-      "Shadowed Soul Anklet", "Dark Grace Strand", "Black Pearl Link", "Gothic Whisper Chain",
-    ],
-  },
-  y2k: {
-    necklace: [
-      "Celestial Dream Pendant", "Star Burst Necklace", "Cosmic Soul Chain", "Y2K Glitter Strand",
-      "Moon & Star Pendant", "Retro Charm Necklace", "Butterfly Luxe Chain", "Glam Star Pendant",
-      "Cyber Glam Necklace", "Zodiac Whisper Chain", "Digital Star Pendant", "Nostalgic Glam String",
-      "Retro Pearl Pendant", "Star Galaxy Necklace", "Y2K Soul Chain", "Cosmic Glitter Strand",
-      "Butterfly Dream Pendant", "Cyber Star Necklace", "Glam Zodiac Chain", "Nostalgic Pearl Pendant",
-    ],
-    ring: [
-      "Celestial Star Ring", "Y2K Glam Band", "Moon Phase Ring", "Butterfly Statement Ring",
-      "Cyber Glitter Ring", "Retro Pearl Ring", "Star Burst Band", "Cosmic Dream Ring",
-      "Zodiac Power Ring", "Glam Crown Ring", "Nostalgic Pearl Band", "Y2K Soul Ring",
-      "Digital Luxe Band", "Star Goddess Ring", "Butterfly Glam Ring", "Retro Cosmic Band",
-    ],
-    earrings: [
-      "Star Drop Earrings", "Celestial Glam", "Y2K Pearl Drops", "Moon Phase Earrings",
-      "Butterfly Statement", "Cyber Chain Earrings", "Retro Pearl Dangles", "Nostalgic Star Drops",
-      "Zodiac Glitter Earrings", "Cosmic Shimmer", "Glam Pearl Drops", "Y2K Dream Earrings",
-      "Digital Luxe Chandelier", "Star Burst Drops", "Butterfly Luxe Earrings", "Retro Cosmic Drops",
-    ],
-    bracelet: [
-      "Y2K Charm Bracelet", "Celestial Link Band", "Star Burst Wrap", "Cosmic Pearl Cuff",
-      "Moon Phase Bracelet", "Butterfly Glam Cuff", "Retro Star Chain", "Cyber Glitter Band",
-      "Nostalgic Pearl Wrap", "Zodiac Power Cuff", "Glam Dream Bracelet", "Y2K Soul Chain",
-      "Digital Luxe Wrap", "Star Galaxy Cuff", "Butterfly Cosmic Bracelet", "Retro Glam Link",
-    ],
-    anklet: [
-      "Y2K Star Anklet", "Celestial Charm String", "Moon Phase Chain", "Cosmic Pearl Link",
-      "Butterfly Luxe Anklet", "Retro Star Strand", "Cyber Glam Chain", "Zodiac Dream Anklet",
-      "Nostalgic Pearl String", "Glam Shimmer Anklet", "Digital Luxe Link", "Y2K Soul Chain",
-    ],
-  },
-  "girly-pop": {
-    necklace: [
-      "Pearl Dreams Pendant", "Glam Girl Necklace", "Dainty Luxe Strand", "Pink Pearl Chain",
-      "Soft Glamour Pendant", "Sweetie Pie Necklace", "It Girl Strand", "Romantic Pearl Pendant",
-      "Darling Luxe Chain", "Princess Pearl Necklace", "Girly Glamour Strand", "Cute Pearl Pendant",
-      "Dainty Darling Chain", "Luxe Romance Necklace", "Girl Boss Pearl", "Sweet Elegance Pendant",
-      "Glam Pearl String", "Girly Soul Necklace", "Romantic Luxe Chain", "Precious Pearls Pendant",
-    ],
-    ring: [
-      "Pearl Halo Ring", "Glam Girl Crown", "Pink Pearl Band", "Dainty Diamond Ring",
-      "Romantic Pearl Ring", "It Girl Crown", "Cute Pearl Band", "Sweet Elegance Ring",
-      "Darling Pearl Ring", "Luxe Pink Band", "Girly Glamour Ring", "Princess Pearl Crown",
-      "Soft Glam Band", "Romantic Luxe Ring", "Girl Boss Pearl", "Precious Gem Ring",
-    ],
-    earrings: [
-      "Pearl Drop Earrings", "Glam Girl Dangles", "Pink Pearl Drops", "Romantic Pearl Earrings",
-      "Dainty Luxe Chandelier", "It Girl Drops", "Cute Pearl Earrings", "Sweet Darling Drops",
-      "Girly Glamour Earrings", "Princess Pearl Dangles", "Soft Glam Drops", "Romantic Luxe Earrings",
-      "Girl Boss Pearls", "Precious Gem Drops", "Darling Pearl Earrings", "Luxe Pink Drops",
-    ],
-    bracelet: [
-      "Pearl Love Bracelet", "Glam Girl Cuff", "Pink Pearl Wrap", "Dainty Luxe Cuff",
-      "Romantic Pearl Bracelet", "It Girl Chain", "Cute Pearl Bracelet", "Sweet Elegance Wrap",
-      "Girly Glamour Cuff", "Princess Pearl Bracelet", "Soft Glam Wrap", "Girl Boss Pearls",
-      "Romantic Luxe Bracelet", "Precious Gem Cuff", "Darling Pearl Wrap", "Luxe Pink Bracelet",
-    ],
-    anklet: [
-      "Pearl Luxe Anklet", "Glam Girl Strand", "Pink Pearl Chain", "Dainty Darling Anklet",
-      "Romantic Pearl String", "It Girl Ankle Chain", "Cute Pearl Anklet", "Sweet Elegance Chain",
-      "Girly Glamour Strand", "Princess Pearl Anklet", "Soft Glam Chain", "Girl Boss Strand",
-    ],
-  },
-  boho: {
-    necklace: [
-      "Infinity Love Pendant", "Bohemian Soul Necklace", "Celestial Wanderer Chain", "Free Spirit Strand",
-      "Ocean Wave Pendant", "Dreamy Boho Necklace", "Wanderlust Chain", "Earth Angel Pendant",
-      "Mystical Pearl String", "Cosmic Nomad Necklace", "Ethereal Flow Chain", "Spiritual Soul Pendant",
-      "Bohemian Heart Necklace", "Desert Bloom Chain", "Free Wanderer Pendant", "Ocean Soul String",
-      "Dreamy Cosmic Necklace", "Spiritual Pearl Chain", "Wanderer's Grace Pendant", "Earth Magic Necklace",
-    ],
-    ring: [
-      "Infinity Boho Ring", "Wanderlust Crown", "Free Spirit Band", "Celestial Nomad Ring",
-      "Ocean Pearl Ring", "Dreamy Spiritual Ring", "Bohemian Soul Band", "Earth Angel Ring",
-      "Cosmic Wanderer Ring", "Mystical Flow Band", "Ethereal Grace Ring", "Soul Seeker",
-      "Nomadic Pearl Ring", "Desert Bloom Ring", "Free Traveler Band", "Ocean Nomad Ring",
-    ],
-    earrings: [
-      "Boho Pearl Drops", "Wanderlust Dangles", "Free Spirit Earrings", "Celestial Nomad Drops",
-      "Ocean Wave Earrings", "Dreamy Spiritual Drops", "Bohemian Soul Dangles", "Earth Angel Drops",
-      "Cosmic Wanderer Earrings", "Mystical Pearl Drops", "Ethereal Grace Earrings", "Soul Journey Drops",
-      "Spiritual Pearl Dangles", "Desert Bloom Drops", "Free Traveler Earrings", "Ocean Soul Dangles",
-    ],
-    bracelet: [
-      "Boho Infinity Cuff", "Wanderlust Pearl Wrap", "Free Spirit Bracelet", "Celestial Nomad Band",
-      "Ocean Love Bracelet", "Dreamy Spiritual Cuff", "Bohemian Soul Wrap", "Earth Angel Bracelet",
-      "Cosmic Flow Cuff", "Mystical Pearl Bracelet", "Ethereal Wanderer Wrap", "Soul Seeker Bracelet",
-      "Spiritual Travel Band", "Desert Bloom Cuff", "Free Nomad Wrap", "Ocean Pearl Bracelet",
-    ],
-    anklet: [
-      "Boho Infinity Anklet", "Wanderlust Pearl String", "Free Spirit Strand", "Celestial Nomad Chain",
-      "Ocean Love Anklet", "Dreamy Spiritual Anklet", "Bohemian Soul Chain", "Earth Angel Strand",
-      "Cosmic Wanderer Anklet", "Mystical Pearl Chain", "Ethereal Grace Anklet", "Soul Journey Strand",
-    ],
-  },
-  cottagecore: {
-    necklace: [
-      "Enchanted Garden Pendant", "Cottage Dream Necklace", "Whimsical Pearl Chain", "Timeless Elegance Strand",
-      "Vintage Rose Pendant", "Fairytale Luxe Necklace", "Garden Magic Chain", "Old Money Pendant",
-      "Romantic Cottage String", "Enchanted Luxe Necklace", "Whimsy & Grace Chain", "Heritage Pearl Pendant",
-      "Storybook Pearl Necklace", "Garden Whisper Chain", "Elegant Dreamer Pendant", "Vintage Charm Necklace",
-      "Fairytale Romance Chain", "Cottagecore Soul Pendant", "Timeless Magic Necklace", "Enchanted Pearl String",
-    ],
-    ring: [
-      "Cottagecore Crown", "Garden Magic Ring", "Enchanted Pearl Band", "Timeless Elegance Ring",
-      "Vintage Rose Ring", "Fairytale Luxe Band", "Whimsical Dream Ring", "Old Money Crown",
-      "Romantic Pearl Ring", "Heritage Elegance Band", "Storybook Pearl Ring", "Enchanted Soul",
-      "Garden Whisper Ring", "Elegant Heritage Band", "Vintage Magic Ring", "Fairytale Romance",
-    ],
-    earrings: [
-      "Garden Pearl Drops", "Cottagecore Luxe Earrings", "Enchanted Dangles", "Timeless Pearl Drops",
-      "Vintage Rose Earrings", "Fairytale Dream Drops", "Whimsical Pearl Earrings", "Old Money Drops",
-      "Romantic Luxe Dangles", "Heritage Pearl Earrings", "Storybook Magic Drops", "Enchanted Soul Earrings",
-      "Garden Whisper Drops", "Elegant Dreamer Earrings", "Vintage Charm Drops", "Fairytale Pearl Dangles",
-    ],
-    bracelet: [
-      "Cottagecore Pearl Cuff", "Garden Magic Wrap", "Enchanted Luxe Bracelet", "Timeless Pearl Cuff",
-      "Vintage Rose Bracelet", "Fairytale Dream Wrap", "Whimsical Pearl Bracelet", "Old Money Cuff",
-      "Romantic Elegance Wrap", "Heritage Pearl Bracelet", "Storybook Magic Cuff", "Enchanted Garden Wrap",
-      "Garden Whisper Bracelet", "Elegant Heritage Cuff", "Vintage Charm Wrap", "Fairytale Luxe Bracelet",
-    ],
-    anklet: [
-      "Cottagecore Garden Anklet", "Enchanted Pearl String", "Timeless Luxe Ankle Chain", "Vintage Rose Anklet",
-      "Fairytale Dream Chain", "Whimsical Pearl Anklet", "Old Money Strand", "Romantic Pearl Chain",
-      "Heritage Pearl Anklet", "Storybook Magic String", "Enchanted Soul Anklet", "Garden Whisper Chain",
-    ],
-  },
-};
+// Truly unique products with realistic Indian pricing (₹300-₹2500)
+const uniqueProducts = [
+  // GRUNGE - 25 unique pieces
+  { category: "grunge", type: "necklace", name: "Midnight Serpent Chain", price: 1200, desc: "Elegant snake motif pendant on delicate black chain" },
+  { category: "grunge", type: "necklace", name: "Dark Pearl Cascade", price: 980, desc: "Black pearl drops on layered gunmetal chain" },
+  { category: "grunge", type: "ring", name: "Gothic Rose Band", price: 850, desc: "Intricate rose carving with oxidized silver finish" },
+  { category: "grunge", type: "ring", name: "Obsidian Eye", price: 1100, desc: "Statement ring with black onyx stone" },
+  { category: "grunge", type: "earrings", name: "Raven Spike Drops", price: 720, desc: "Minimalist spike earrings in matte black" },
+  { category: "grunge", type: "earrings", name: "Dark Angel Wings", price: 890, desc: "Asymmetrical wing design with pearl details" },
+  { category: "grunge", type: "bracelet", name: "Shadow Chain Link", price: 650, desc: "Chunky oxidized chain bracelet with clasp" },
+  { category: "grunge", type: "bracelet", name: "Midnight Pearl Wrap", price: 780, desc: "Black pearls wrapped in gunmetal wire" },
+  { category: "grunge", type: "anklet", name: "Dark Mystique Chain", price: 450, desc: "Delicate goth-inspired ankle chain" },
+  { category: "grunge", type: "necklace", name: "Black Widow Pendant", price: 1050, desc: "Spider web motif with black diamonds" },
+  { category: "grunge", type: "ring", name: "Skull Crown", price: 980, desc: "Minimalist skull ring with oxidized bands" },
+  { category: "grunge", type: "earrings", name: "Gothic Chandelier", price: 1150, desc: "Ornate chandelier-style earrings" },
+  { category: "grunge", type: "bracelet", name: "Thorns of Night", price: 1020, desc: "Spike bangle with leather accent" },
+  { category: "grunge", type: "anklet", name: "Black Moon Charm", price: 520, desc: "Moon charm ankle bracelet" },
+  { category: "grunge", type: "necklace", name: "Void Abyss", price: 1300, desc: "Abstract void pendant on long chain" },
+  { category: "grunge", type: "ring", name: "Onyx Embrace", price: 750, desc: "Black onyx wrapped in silver bands" },
+  { category: "grunge", type: "earrings", name: "Midnight Dagger", price: 640, desc: "Dagger-shaped earrings with dark finish" },
+  { category: "grunge", type: "bracelet", name: "Raven's Nest", price: 1080, desc: "Intricate twisted band design" },
+  { category: "grunge", type: "anklet", name: "Obsidian Links", price: 380, desc: "Small black gemstone links" },
+  { category: "grunge", type: "necklace", name: "Shadows Within", price: 1450, desc: "Layered black and silver pendant" },
+  { category: "grunge", type: "ring", name: "Dark Crystal", price: 920, desc: "Black crystal statement ring" },
+  { category: "grunge", type: "earrings", name: "Phantom Drops", price: 580, desc: "Minimalist drop earrings" },
+  { category: "grunge", type: "bracelet", name: "Gothic Elegance", price: 950, desc: "Pearl and onyx mixed bracelet" },
+  { category: "grunge", type: "anklet", name: "Shadow Charm", price: 410, desc: "Single charm ankle chain" },
+  { category: "grunge", type: "necklace", name: "Eternal Night", price: 1550, desc: "Long pendant with mystical symbols" },
 
-// Product descriptions for each type
-const productDescriptions = {
-  necklace: [
-    "Elegant pendant necklace featuring delicate gold chain. Perfect for layering or wearing standalone. Catches light beautifully with every movement.",
-    "Luxurious necklace with carefully selected materials. Designed to elevate any moment with understated sophistication.",
-    "Timeless pendant necklace that brings coastal elegance to your everyday. A piece that makes you feel like the main character.",
-    "Dainty gold necklace with intricate details. Crafted to sparkle like ocean reflections at golden hour.",
-  ],
-  ring: [
-    "Statement ring that speaks to your unique aesthetic. Comfortable to wear and absolutely stunning on.",
-    "Artistic ring design merging luxury with expression. Perfect for those who appreciate refined jewelry.",
-    "Elegant band ring that complements any look. A signature piece for everyday luxury.",
-    "Sculptural ring with minimalist design. An heirloom-worthy piece that never goes out of style.",
-  ],
-  earrings: [
-    "Delicate drop earrings that dance with every turn of your head. Ethereal and timeless.",
-    "Statement earrings that frame your face beautifully. Perfect for those who love dainty elegance.",
-    "Chandelier earrings catching light like ocean diamonds. An instant vibe upgrade.",
-    "Minimal studs that work for any occasion. Small but mighty confidence boosters.",
-  ],
-  bracelet: [
-    "Stackable bracelet that works perfectly alone or with others. Brings timeless beauty to your wrist.",
-    "Delicate cuff bracelet with luxurious details. Designed for those who appreciate refined accessories.",
-    "Pearl-adorned bracelet with gold accents. The perfect dainty piece to complete your look.",
-    "Wrap bracelet that adjusts to your wrist. Elegant simplicity at its finest.",
-  ],
-  anklet: [
-    "Delicate ankle chain for those who love dainty details. Perfect for beach vibes or everyday elegance.",
-    "Minimal anklet that adds just the right amount of sparkle. A subtle luxury touch.",
-    "Pearl-adorned foot chain catching light beautifully. For the girl who serves looks everywhere.",
-    "Charm anklet with celestial or nature-inspired details. A unique piece that's all you.",
-  ],
-};
+  // Y2K - 25 unique pieces
+  { category: "y2k", type: "necklace", name: "Star Burst Gem", price: 890, desc: "Sparkling star pendant with celestial vibes" },
+  { category: "y2k", type: "necklace", name: "Moon Phase Magic", price: 1050, desc: "Three moon phases on delicate chain" },
+  { category: "y2k", type: "ring", name: "Butterfly Crown", price: 780, desc: "Adorable butterfly statement ring" },
+  { category: "y2k", type: "ring", name: "Y2K Glam Band", price: 650, desc: "Sparkly band with star details" },
+  { category: "y2k", type: "earrings", name: "Star Drop Shimmer", price: 520, desc: "Star-shaped drop earrings that sparkle" },
+  { category: "y2k", type: "earrings", name: "Butterfly Float", price: 640, desc: "Cute butterfly drop earrings" },
+  { category: "y2k", type: "bracelet", name: "Cosmic Pearl Link", price: 820, desc: "Pearl and star charm bracelet" },
+  { category: "y2k", type: "bracelet", name: "Butterfly Love Cuff", price: 710, desc: "Butterfly-themed adjustable cuff" },
+  { category: "y2k", type: "anklet", name: "Star Foot Chain", price: 380, desc: "Dainty star charms on ankle chain" },
+  { category: "y2k", type: "necklace", name: "Retro Gem Pendant", price: 1150, desc: "90s-inspired crystal pendant" },
+  { category: "y2k", type: "ring", name: "Zodiac Mystic", price: 920, desc: "Zodiac symbol ring" },
+  { category: "y2k", type: "earrings", name: "Cyber Pearl", price: 580, desc: "Modern pearl studs with crystal accents" },
+  { category: "y2k", type: "bracelet", name: "Nostalgic Charm Mix", price: 1080, desc: "Multiple retro charm bracelet" },
+  { category: "y2k", type: "anklet", name: "Butterfly Ankle", price: 450, desc: "Cute butterfly charm ankle chain" },
+  { category: "y2k", type: "necklace", name: "Celestial Dream", price: 1300, desc: "Multi-star layered necklace" },
+  { category: "y2k", type: "ring", name: "Pearl Crown", price: 850, desc: "Pearl center with decorative band" },
+  { category: "y2k", type: "earrings", name: "Moon Glow", price: 620, desc: "Crescent moon earrings that glow" },
+  { category: "y2k", type: "bracelet", name: "Star Galaxy", price: 950, desc: "Multiple star charms bracelet" },
+  { category: "y2k", type: "anklet", name: "Moon Phase Chain", price: 410, desc: "Moon phase ankle decoration" },
+  { category: "y2k", type: "necklace", name: "Gem Glitter", price: 1200, desc: "Colorful crystal pendant" },
+  { category: "y2k", type: "ring", name: "Butterfly Gem", price: 780, desc: "Butterfly with crystal center" },
+  { category: "y2k", type: "earrings", name: "Glam Dangle", price: 700, desc: "Sparkly chandelier drop earrings" },
+  { category: "y2k", type: "bracelet", name: "Retro Pearl", price: 820, desc: "Pearl bead bracelet 90s style" },
+  { category: "y2k", type: "anklet", name: "Sparkle Strand", price: 480, desc: "Crystal-studded ankle chain" },
+  { category: "y2k", type: "necklace", name: "Butterfly Garden", price: 1400, desc: "Multiple butterfly pendant" },
 
-// Generate products for each category
-function generateProducts(): Product[] {
-  const products: Product[] = [];
-  const categories: AestheticCategory[] = ["grunge", "y2k", "girly-pop", "boho", "cottagecore"];
-  const productTypes: ProductType[] = ["necklace", "ring", "earrings", "bracelet", "anklet"];
+  // GIRLY-POP - 25 unique pieces
+  { category: "girly-pop", type: "necklace", name: "Pearl Luxe Pendant", price: 1150, desc: "Lustrous pearl on delicate gold chain" },
+  { category: "girly-pop", type: "necklace", name: "Pink Glam Chain", price: 980, desc: "Rose gold chain with pink pearl accents" },
+  { category: "girly-pop", type: "ring", name: "Princess Pearl", price: 890, desc: "Halo pearl ring with delicate band" },
+  { category: "girly-pop", type: "ring", name: "Darling Diamond", price: 750, desc: "Solitaire-inspired ring design" },
+  { category: "girly-pop", type: "earrings", name: "Pearl Drop Luxe", price: 680, desc: "Classic pearl drop earrings" },
+  { category: "girly-pop", type: "earrings", name: "Pink Shimmer Studs", price: 520, desc: "Delicate rose pearl studs" },
+  { category: "girly-pop", type: "bracelet", name: "Pearl Romance", price: 920, desc: "String of lustrous pearls on gold" },
+  { category: "girly-pop", type: "bracelet", name: "Delicate Gold Wrap", price: 850, desc: "Thin gold chain wrap bracelet" },
+  { category: "girly-pop", type: "anklet", name: "Pearl Foot Luxe", price: 520, desc: "Pearls on thin ankle chain" },
+  { category: "girly-pop", type: "necklace", name: "Sweetheart Chain", price: 1050, desc: "Layered necklace with heart pendant" },
+  { category: "girly-pop", type: "ring", name: "Love Band", price: 720, desc: "Delicate love-themed ring" },
+  { category: "girly-pop", type: "earrings", name: "Chandelier Pearl", price: 750, desc: "Multi-pearl chandelier earrings" },
+  { category: "girly-pop", type: "bracelet", name: "Gold Darling", price: 1100, desc: "Twisted gold bangle" },
+  { category: "girly-pop", type: "anklet", name: "Dainty Gold", price: 380, desc: "Simple gold link ankle bracelet" },
+  { category: "girly-pop", type: "necklace", name: "Timeless Grace", price: 1250, desc: "Elegant pendant on long chain" },
+  { category: "girly-pop", type: "ring", name: "Pink Pearl Crown", price: 980, desc: "Pearl with decorative sides" },
+  { category: "girly-pop", type: "earrings", name: "Gold Cascade", price: 620, desc: "Gold chain drop earrings" },
+  { category: "girly-pop", type: "bracelet", name: "Luxury Link", price: 1050, desc: "Chain link bracelet with pearl accents" },
+  { category: "girly-pop", type: "anklet", name: "Delicate Pearl", price: 450, desc: "Single pearl charm ankle bracelet" },
+  { category: "girly-pop", type: "necklace", name: "It Girl Pendant", price: 1300, desc: "Statement pendant for main character vibes" },
+  { category: "girly-pop", type: "ring", name: "Elegant Sparkle", price: 850, desc: "Diamond-inspired sparkle ring" },
+  { category: "girly-pop", type: "earrings", name: "Glam Ball Drop", price: 700, desc: "Ball-drop earrings that shine" },
+  { category: "girly-pop", type: "bracelet", name: "Pearl Elegance", price: 920, desc: "Pearl and gold mixed bracelet" },
+  { category: "girly-pop", type: "anklet", name: "Gold Love Charm", price: 410, desc: "Heart charm ankle chain" },
+  { category: "girly-pop", type: "necklace", name: "Feminine Grace", price: 1400, desc: "Multi-pendant feminine necklace" },
 
-  let productId = 1;
+  // BOHO - 25 unique pieces
+  { category: "boho", type: "necklace", name: "Ocean Wave Pendant", price: 1000, desc: "Wave-inspired pendant for beach lovers" },
+  { category: "boho", type: "necklace", name: "Infinity Wanderer", price: 1180, desc: "Infinity symbol pendant with bohemian feel" },
+  { category: "boho", type: "ring", name: "Free Spirit Band", price: 820, desc: "Open-style bohemian ring" },
+  { category: "boho", type: "ring", name: "Earth Element", price: 750, desc: "Natural stone boho ring" },
+  { category: "boho", type: "earrings", name: "Ocean Drop", price: 580, desc: "Wave-inspired drop earrings" },
+  { category: "boho", type: "earrings", name: "Wanderer Tassel", price: 640, desc: "Tassel earrings with bohemian charm" },
+  { category: "boho", type: "bracelet", name: "Infinity Wrap", price: 920, desc: "Wrapped infinity bracelet" },
+  { category: "boho", type: "bracelet", name: "Beach Soul Cuff", price: 850, desc: "Wide bohemian cuff bracelet" },
+  { category: "boho", type: "anklet", name: "Ocean Breeze", price: 480, desc: "Light ankle chain for wanderers" },
+  { category: "boho", type: "necklace", name: "Nomad Dream", price: 1250, desc: "Multi-charm bohemian necklace" },
+  { category: "boho", type: "ring", name: "Nature's Circle", price: 920, desc: "Round boho-inspired ring" },
+  { category: "boho", type: "earrings", name: "Free Wind", price: 720, desc: "Feather-inspired boho earrings" },
+  { category: "boho", type: "bracelet", name: "Tribal Charm", price: 1050, desc: "Traditional tribal design bracelet" },
+  { category: "boho", type: "anklet", name: "Wanderer Chain", price: 520, desc: "Travel-inspired ankle bracelet" },
+  { category: "boho", type: "necklace", name: "Desert Bloom", price: 1350, desc: "Flower-inspired boho pendant" },
+  { category: "boho", type: "ring", name: "Cosmic Wanderer", price: 880, desc: "Celestial meets boho ring" },
+  { category: "boho", type: "earrings", name: "Soul Journey", price: 680, desc: "Spiritual journey earrings" },
+  { category: "boho", type: "bracelet", name: "Beachcomber", price: 980, desc: "Mixed stone beach bracelet" },
+  { category: "boho", type: "anklet", name: "Earth Love", price: 450, desc: "Earthy tone ankle chain" },
+  { category: "boho", type: "necklace", name: "Ethereal Essence", price: 1420, desc: "Delicate ethereal boho necklace" },
+  { category: "boho", type: "ring", name: "Sunset Circle", price: 950, desc: "Warm-toned boho ring" },
+  { category: "boho", type: "earrings", name: "Gypsy Spirit", price: 620, desc: "Gypsy-inspired chandelier" },
+  { category: "boho", type: "bracelet", name: "Ocean Love", price: 1100, desc: "Water-inspired bracelet" },
+  { category: "boho", type: "anklet", name: "Freedom Chain", price: 380, desc: "Minimal freedom ankle chain" },
+  { category: "boho", type: "necklace", name: "Cosmic Dream", price: 1500, desc: "Universe-inspired boho piece" },
 
-  categories.forEach((category) => {
-    productTypes.forEach((type) => {
-      // Generate 50 products per category/type combination
-      for (let i = 0; i < 50; i++) {
-        const names = productNames[category][type];
-        const descriptions = productDescriptions[type];
+  // COTTAGECORE - 25 unique pieces
+  { category: "cottagecore", type: "necklace", name: "Garden Rose Pendant", price: 1150, desc: "Romantic rose pendant in antique gold" },
+  { category: "cottagecore", type: "necklace", name: "Enchanted Forest", price: 1050, desc: "Forest-inspired cottagecore necklace" },
+  { category: "cottagecore", type: "ring", name: "Victorian Rose", price: 920, desc: "Ornate Victorian-style rose ring" },
+  { category: "cottagecore", type: "ring", name: "Cottage Dream", price: 820, desc: "Whimsical cottagecore band" },
+  { category: "cottagecore", type: "earrings", name: "Garden Bloom", price: 680, desc: "Flower-inspired drop earrings" },
+  { category: "cottagecore", type: "earrings", name: "Vintage Charm", price: 750, desc: "Antique-style cottagecore earrings" },
+  { category: "cottagecore", type: "bracelet", name: "Rose Garden", price: 950, desc: "Rose-themed bracelet" },
+  { category: "cottagecore", type: "bracelet", name: "Antique Luxe", price: 1080, desc: "Antique gold twisted bracelet" },
+  { category: "cottagecore", type: "anklet", name: "Garden Trail", price: 520, desc: "Delicate garden-inspired ankle chain" },
+  { category: "cottagecore", type: "necklace", name: "Timeless Elegance", price: 1300, desc: "Classic cottagecore elegance" },
+  { category: "cottagecore", type: "ring", name: "Fairytale Crown", price: 1050, desc: "Fairytale-inspired ring" },
+  { category: "cottagecore", type: "earrings", name: "Ethereal Garden", price: 850, desc: "Ethereal flower earrings" },
+  { category: "cottagecore", type: "bracelet", name: "Whimsical Cuff", price: 1150, desc: "Whimsical ornate cuff" },
+  { category: "cottagecore", type: "anklet", name: "Enchanted Charm", price: 450, desc: "Enchanted garden ankle bracelet" },
+  { category: "cottagecore", type: "necklace", name: "Storybook Magic", price: 1420, desc: "Magic-inspired pendant" },
+  { category: "cottagecore", type: "ring", name: "Old Money Pearl", price: 980, desc: "Old money aesthetic pearl ring" },
+  { category: "cottagecore", type: "earrings", name: "Romantic Lace", price: 720, desc: "Lace-inspired romantic earrings" },
+  { category: "cottagecore", type: "bracelet", name: "Heritage Gem", price: 1250, desc: "Heritage-style gem bracelet" },
+  { category: "cottagecore", type: "anklet", name: "Vintage Whisper", price: 380, desc: "Vintage-style ankle chain" },
+  { category: "cottagecore", type: "necklace", name: "Enchanted Whisper", price: 1550, desc: "Whisper of enchantment necklace" },
+  { category: "cottagecore", type: "ring", name: "Precious Heirloom", price: 1100, desc: "Heirloom-quality ring" },
+  { category: "cottagecore", type: "earrings", name: "Twilight Garden", price: 880, desc: "Garden at twilight earrings" },
+  { category: "cottagecore", type: "bracelet", name: "Eternal Romance", price: 1320, desc: "Eternal romantic bracelet" },
+  { category: "cottagecore", type: "anklet", name: "Cottagecore Soul", price: 410, desc: "Cottagecore soul ankle chain" },
+  { category: "cottagecore", type: "necklace", name: "Magic Within", price: 1650, desc: "Magic and wonder necklace" },
+];
 
-        const basePrice = {
-          necklace: 3500,
-          ring: 4000,
-          earrings: 2800,
-          bracelet: 2500,
-          anklet: 1800,
-        }[type];
-
-        // Add variation to prices (+/- 30%)
-        const priceVariation = basePrice + (Math.random() * 0.6 - 0.3) * basePrice;
-        const price = Math.round(priceVariation / 100) * 100; // Round to nearest 100
-
-        products.push({
-          id: `prod_${category}_${type}_${i + 1}`,
-          name: names[i % names.length],
-          description: descriptions[i % descriptions.length],
-          price: price,
-          images: [getRandomImage()],
-          category: category,
-          productType: type,
-          inStock: true,
-          featured: i < 3,
-          priceId: `price_${category}_${type}_${i + 1}`,
-        });
-
-        productId++;
-      }
-    });
-  });
-
-  return products;
-}
-
-export const products: Product[] = generateProducts();
+export const products: Product[] = uniqueProducts.map((p, idx) => ({
+  id: `prod_${p.category}_${p.type}_${idx}`,
+  name: p.name,
+  description: p.desc,
+  price: p.price,
+  images: [getImage(idx)],
+  category: p.category as AestheticCategory,
+  productType: p.type as ProductType,
+  inStock: true,
+  featured: idx < 5,
+  priceId: `price_${idx}`,
+}));
 
 export const getProductById = (id: string): Product | undefined => {
   return products.find(p => p.id === id);
@@ -287,6 +181,17 @@ export const getProductsByType = (type: ProductType): Product[] => {
 
 export const getFeaturedProducts = (): Product[] => {
   return products.filter(p => p.featured);
+};
+
+// Smart search with keyword matching
+export const searchProducts = (query: string): Product[] => {
+  const q = query.toLowerCase();
+  return products.filter(p => 
+    p.name.toLowerCase().includes(q) ||
+    p.description.toLowerCase().includes(q) ||
+    p.category.toLowerCase().includes(q) ||
+    p.productType.toLowerCase().includes(q)
+  );
 };
 
 export const formatPrice = (priceInRupees: number): string => {

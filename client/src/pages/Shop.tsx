@@ -3,10 +3,10 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useSearch } from "wouter";
 import { SlidersHorizontal, Grid3X3, LayoutGrid, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductFilters } from "@/components/shop/ProductFilters";
+import { SmartSearch } from "@/components/shop/SmartSearch";
 import { products, categoryLabels } from "@/lib/products";
 import type { AestheticCategory, ProductType } from "@shared/schema";
 
@@ -74,20 +74,22 @@ export default function Shop() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Smart Search Section */}
+        <div className="mb-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex gap-2 items-center mb-4"
+          >
+            <h2 className="text-sm uppercase tracking-widest text-muted-foreground font-medium">AI Search</h2>
+          </motion.div>
+          <SmartSearch />
+        </div>
+
         <div className="flex flex-col lg:flex-row gap-8">
           <aside className="hidden lg:block w-64 flex-shrink-0">
-            <div className="sticky top-24 space-y-6">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search products..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                  data-testid="input-search"
-                />
-              </div>
+            <div className="sticky top-24">
               <ProductFilters
                 selectedCategory={selectedCategory}
                 selectedType={selectedType}
@@ -100,17 +102,7 @@ export default function Shop() {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-6 gap-4">
               <div className="flex items-center gap-2 lg:hidden flex-1">
-                <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input
-                    type="search"
-                    placeholder="Search..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10"
-                    data-testid="input-search-mobile"
-                  />
-                </div>
+                {/* Mobile filters button */}
                 <Sheet>
                   <SheetTrigger asChild>
                     <Button variant="outline" size="icon" data-testid="button-filters">
