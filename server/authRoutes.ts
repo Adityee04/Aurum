@@ -1,0 +1,182 @@
+import type { Express } from "express";
+import { storage } from "./storage";
+import { signUpSchema, loginSchema, verifyOtpSchema } from "@shared/schema";
+import { hashPassword, verifyPassword, generateOTP, generateEmailToken, getOTPExpiry, getTokenExpiry } from "./auth";
+import { sendOrderConfirmationEmail, sendOTPEmail } from "./email";
+import { z } from "zod";
+
+export function registerAuthRoutes(app: Express) {
+  // Sign up
+  app.post("/api/auth/signup", async (req, res) => {
+    try {
+      const data = signUpSchema.parse(req.body);
+      const { firstName, lastName, authMethod } = data;
+
+      let user;
+
+      if (authMethod === "email") {
+        const existing = await storage.getUserByEmail(data.email!);
+        if (existing) return res.status(409).json({ error: "Email already registered" });
+
+        const passwordHash = await hashPassword(data.password!);
+        user = await storage.createUser({
+          email: data.email,
+          firstName,
+          lastName,
+          passwordHash,
+        });
+
+        // Send verification email
+        const token = generateEmailToken();
+        const expiresAt = getTokenExpiry();
+        await storage.createEmailToken(data.email!, token, expiresAt);
+        await sendOTPEmail(data.email!, token.slice(0, 6));
+
+        return res.json({ user, requiresVerification: true, verificationMethod: "email" });
+      }
+
+      if (authMethod === "phone") {
+        const existing = await storage.getUserByPhone(data.phoneNumber!);
+        if (existing) return res.status(409).json({ error: "Phone already registered" });
+
+        user = await storage.createUser({
+          phoneNumber: data.phoneNumber,
+          firstName,
+          lastName,
+        });
+
+        // Generate and send OTP
+        const otp = generateOTP();
+        const expiresAt = getOTPExpiry();
+        await storage.createOTP(data.phoneNumber!, otp, expiresAt);
+        console.log(`OTP for ${data.phoneNumber}: ${otp}`); // In production, use Twilio
+
+        return res.json({ user, requiresVerification: true, verificationMethod: "phone" });
+      }
+
+      if (authMethod === "google") {
+        user = await storage.createUser({
+          googleId: data.phoneNumber, // Using phoneNumber field temporarily for googleId
+          firstName,
+          lastName,
+          emailVerified: true,
+        });
+        return res.json({ user, requiresVerification: false });
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid signup data", details: error.errors });
+      }
+      res.status(500).json({ error: "Signup failed" });
+    }
+  });
+
+  // Login
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const data = loginSchema.parse(req.body);
+      const { authMethod } = data;
+
+      if (authMethod === "email") {
+        const user = await storage.getUserByEmail(data.email!);
+        if (!user || !user.passwordHash) {
+          return res.status(401).json({ error: "Invalid email or password" });
+        }
+
+        const valid = await verifyPassword(data.password!, user.passwordHash);
+        if (!valid) return res.status(401).json({ error: "Invalid email or password" });
+
+        return res.json({ user, sessionToken: user.id });
+      }
+
+      if (authMethod === "phone") {
+        const user = await storage.getUserByPhone(data.phoneNumber!);
+        if (!user) {
+          return res.status(401).json({ error: "Phone not registered. Sign up first." });
+        }
+
+        // Generate and send OTP
+        const otp = generateOTP();
+        const expiresAt = getOTPExpiry();
+        await storage.createOTP(data.phoneNumber!, otp, expiresAt);
+        console.log(`OTP for ${data.phoneNumber}: ${otp}`);
+
+        return res.json({ requiresOTP: true, phoneNumber: data.phoneNumber });
+      }
+
+      if (authMethod === "google") {
+        // Google OAuth would be handled by frontend
+        return res.status(400).json({ error: "Use frontend Google OAuth" });
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid login data", details: error.errors });
+      }
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
+
+  // Verify OTP
+  app.post("/api/auth/verify-otp", async (req, res) => {
+    try {
+      const data = verifyOtpSchema.parse(req.body);
+      const otp = await storage.getOTP(data.phoneNumber, data.code);
+
+      if (!otp || new Date() > otp.expiresAt) {
+        return res.status(401).json({ error: "Invalid or expired OTP" });
+      }
+
+      const user = await storage.getUserByPhone(data.phoneNumber);
+      if (!user) return res.status(401).json({ error: "User not found" });
+
+      await storage.deleteOTP(data.phoneNumber);
+      await storage.updateUserVerification(user.id, "phoneVerified");
+
+      return res.json({ user, sessionToken: user.id });
+    } catch (error) {
+      console.error("OTP verification error:", error);
+      res.status(500).json({ error: "Verification failed" });
+    }
+  });
+
+  // Get current user
+  app.get("/api/auth/me", async (req, res) => {
+    try {
+      const userId = req.headers["x-user-id"] as string;
+      if (!userId) return res.status(401).json({ error: "Not authenticated" });
+
+      const user = await storage.getUser(userId);
+      if (!user) return res.status(401).json({ error: "User not found" });
+
+      return res.json({ user });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get user" });
+    }
+  });
+
+  // Get user notifications
+  app.get("/api/notifications", async (req, res) => {
+    try {
+      const userId = req.headers["x-user-id"] as string;
+      if (!userId) return res.status(401).json({ error: "Not authenticated" });
+
+      const notifications = await storage.getUserNotifications(userId);
+      return res.json(notifications);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch notifications" });
+    }
+  });
+
+  // Mark notification as read
+  app.patch("/api/notifications/:id/read", async (req, res) => {
+    try {
+      const notification = await storage.markNotificationAsRead(req.params.id);
+      if (!notification) return res.status(404).json({ error: "Notification not found" });
+      res.json(notification);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update notification" });
+    }
+  });
+}

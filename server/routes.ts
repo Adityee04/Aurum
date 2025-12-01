@@ -3,12 +3,17 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertOrderSchema, insertContactInquirySchema } from "@shared/schema";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
+import { registerAuthRoutes } from "./authRoutes";
+import { sendOrderConfirmationEmail } from "./email";
 import { z } from "zod";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  
+  // Register auth routes
+  registerAuthRoutes(app);
   
   app.get("/api/stripe/publishable-key", async (req, res) => {
     try {
@@ -110,6 +115,32 @@ export async function registerRoutes(
       if (!order) {
         return res.status(404).json({ error: "Order not found" });
       }
+
+      // Send confirmation email when order is completed
+      if (status === "completed" && !order.orderConfirmationSent) {
+        const confirmationData = {
+          customerName: order.customerName,
+          customerEmail: order.customerEmail,
+          orderId: order.id,
+          items: order.items,
+          totalAmount: order.totalAmount,
+          shippingAddress: order.shippingAddress,
+        };
+        await sendOrderConfirmationEmail(confirmationData);
+        await storage.updateOrderConfirmationSent(order.id);
+
+        // Create notification
+        if (order.userId) {
+          await storage.createNotification({
+            userId: order.userId,
+            type: "order_confirmation",
+            title: "Order Confirmed!",
+            message: `Your order #${order.id.slice(0, 8)} is confirmed and on its way.`,
+            relatedOrderId: order.id,
+          });
+        }
+      }
+
       res.json(order);
     } catch (error) {
       console.error("Error updating order status:", error);
