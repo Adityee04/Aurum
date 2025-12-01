@@ -42,6 +42,17 @@ import blackBraidedBracelet from "@assets/grunge_bracelet_2.jpeg";
 import studSpikedBracelet from "@assets/grunge_bracelet_3.jpeg";
 import yinYangCrossBracelet from "@assets/grunge_bracelet_4.jpeg";
 
+// Grunge Goth Headpiece Images
+import demonHornsHeadpiece from "@assets/grunge_headpiece_0.jpeg";
+import skullStudHat from "@assets/grunge_headpiece_1.jpeg";
+import redSpikeCrown from "@assets/grunge_headpiece_2.jpeg";
+import beretHeadpiece from "@assets/grunge_headpiece_3.jpeg";
+import spikeHeadband from "@assets/grunge_headpiece_4.jpeg";
+import spiderHairClaw from "@assets/grunge_headpiece_5.jpeg";
+import featherHeadband from "@assets/grunge_headpiece_6.jpeg";
+import batWingCirclet from "@assets/grunge_headpiece_7.jpeg";
+import spiderHairpin from "@assets/grunge_headpiece_8.jpeg";
+
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
   starPendant, y2kAccessory, haloRing, infinityPendant,
@@ -76,6 +87,15 @@ const productImages: Record<string, string> = {
   "grunge_bracelets_22": blackBraidedBracelet,
   "grunge_bracelets_23": studSpikedBracelet,
   "grunge_bracelets_24": yinYangCrossBracelet,
+  "grunge_headpieces_25": demonHornsHeadpiece,
+  "grunge_headpieces_26": skullStudHat,
+  "grunge_headpieces_27": redSpikeCrown,
+  "grunge_headpieces_28": beretHeadpiece,
+  "grunge_headpieces_29": spikeHeadband,
+  "grunge_headpieces_30": spiderHairClaw,
+  "grunge_headpieces_31": featherHeadband,
+  "grunge_headpieces_32": batWingCirclet,
+  "grunge_headpieces_33": spiderHairpin,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
@@ -112,6 +132,17 @@ const uniqueProducts: any[] = [
   { category: "grunge", type: "bracelets", name: "Black Braided Charm Bracelet", price: 780, desc: "Braided black leather with skull and spike charm details" },
   { category: "grunge", type: "bracelets", name: "Pyramid Stud Leather Bracelet", price: 1050, desc: "Multiple black leather bands with cross and pyramid studs" },
   { category: "grunge", type: "bracelets", name: "Yin Yang Cross Charm Bracelet", price: 920, desc: "Black cord bracelets with yin-yang circle and gothic cross charms" },
+
+  // GRUNGE GOTH - HEADPIECES
+  { category: "grunge", type: "headpiece", name: "Demon Horns Headpiece", price: 2200, desc: "Dramatic white headpiece with black demon horns, skull crown, and winged face charms" },
+  { category: "grunge", type: "headpiece", name: "Skull Study Hat", price: 1650, desc: "Black fedora-style hat with skull design and dangling chain accents" },
+  { category: "grunge", type: "headpiece", name: "Red Spike Crown Tiara", price: 1950, desc: "Blood-red spike crown with dangling chains and gothic aesthetic" },
+  { category: "grunge", type: "headpiece", name: "Black Beret Headpiece", price: 1200, desc: "Elegant black beret with safety pin detail and chain accent" },
+  { category: "grunge", type: "headpiece", name: "Spike Crown Headband", price: 1450, desc: "Black spike studded headband with gothic pointed design" },
+  { category: "grunge", type: "headpiece", name: "Spider Hair Claw", price: 850, desc: "Black spider-shaped hair claw clip with sculpted legs" },
+  { category: "grunge", type: "headpiece", name: "Feather Gothic Headband", price: 1550, desc: "Black velvet headband with ornate gothic bow and dangling beads" },
+  { category: "grunge", type: "headpiece", name: "Bat Wing Circlet Crown", price: 1800, desc: "Delicate silver circlet with bat skull pendant and beaded strands" },
+  { category: "grunge", type: "headpiece", name: "Spider Hair Pins", price: 750, desc: "Pair of silver spider-shaped hair pins with detailed sculpting" },
 ];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => {
