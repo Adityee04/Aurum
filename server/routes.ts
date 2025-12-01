@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { insertOrderSchema, insertContactInquirySchema } from "@shared/schema";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 import { registerAuthRoutes } from "./authRoutes";
-import { sendOrderConfirmationEmail } from "./email";
+import { sendOrderConfirmationEmail } from "./emailService";
 import { z } from "zod";
 
 export async function registerRoutes(

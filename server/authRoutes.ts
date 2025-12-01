@@ -2,7 +2,8 @@ import type { Express } from "express";
 import { storage } from "./storage";
 import { signUpSchema, loginSchema, verifyOtpSchema } from "@shared/schema";
 import { hashPassword, verifyPassword, generateOTP, generateEmailToken, getOTPExpiry, getTokenExpiry } from "./auth";
-import { sendOrderConfirmationEmail, sendOTPEmail } from "./email";
+import { sendOrderConfirmationEmail, sendOTPEmail } from "./emailService";
+import { sendOTPSMS } from "./sms";
 import { z } from "zod";
 
 export function registerAuthRoutes(app: Express) {
