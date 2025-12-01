@@ -64,6 +64,15 @@ import beachStarfish from "@assets/formal_necklace_6.jpeg";
 import pearlNecklaceClassic from "@assets/formal_necklace_7.jpeg";
 import pearlTwistedChoker from "@assets/formal_necklace_8.jpeg";
 
+// Formal & Chic Earring Images
+import goldLeafPearlDrop from "@assets/formal_earrings_0.jpeg";
+import twistedGoldHoops from "@assets/formal_earrings_1.jpeg";
+import simplePearlDrop from "@assets/formal_earrings_2.jpeg";
+import leafChandelierDrop from "@assets/formal_earrings_3.jpeg";
+import flowerStudEarrings from "@assets/formal_earrings_4.jpeg";
+import goldFringeTassel from "@assets/formal_earrings_5.jpeg";
+import goldThreaderEarrings from "@assets/formal_earrings_6.jpeg";
+
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
   starPendant, y2kAccessory, haloRing, infinityPendant,
@@ -116,6 +125,13 @@ const productImages: Record<string, string> = {
   "formal_necklace_40": beachStarfish,
   "formal_necklace_41": pearlNecklaceClassic,
   "formal_necklace_42": pearlTwistedChoker,
+  "formal_earrings_43": goldLeafPearlDrop,
+  "formal_earrings_44": twistedGoldHoops,
+  "formal_earrings_45": simplePearlDrop,
+  "formal_earrings_46": leafChandelierDrop,
+  "formal_earrings_47": flowerStudEarrings,
+  "formal_earrings_48": goldFringeTassel,
+  "formal_earrings_49": goldThreaderEarrings,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
@@ -174,6 +190,15 @@ const uniqueProducts: any[] = [
   { category: "formal", type: "necklace", name: "Beach Star Necklace", price: 1850, desc: "Gold chain with natural pearl beads and gold starfish charm pendant" },
   { category: "formal", type: "necklace", name: "Classic Pearl Strand", price: 1700, desc: "Timeless graduated pearl necklace with elegant closure" },
   { category: "formal", type: "necklace", name: "Twisted Pearl Choker", price: 1900, desc: "Sophisticated twisted pearl design choker in lustrous white and grey tones" },
+
+  // FORMAL & CHIC - EARRINGS
+  { category: "formal", type: "earrings", name: "Gold Leaf Pearl Drop", price: 1400, desc: "Elegant gold leaf-shaped earrings with lustrous pearl drops" },
+  { category: "formal", type: "earrings", name: "Twisted Gold Hoops", price: 1200, desc: "Chunky twisted gold hoop earrings for sophisticated occasions" },
+  { category: "formal", type: "earrings", name: "Simple Pearl Drop", price: 1100, desc: "Timeless classic pearl drop earrings with gold accents" },
+  { category: "formal", type: "earrings", name: "Leaf Chandelier Drop", price: 1550, desc: "Multi-tier leaf-shaped cascade earrings with luxe detailing" },
+  { category: "formal", type: "earrings", name: "Flower Stud Earrings", price: 1250, desc: "Delicate gold flower blossom studs in metallic finish" },
+  { category: "formal", type: "earrings", name: "Gold Fringe Tassel", price: 1450, desc: "Dramatic gold chain fringe earrings with flowing tassel effect" },
+  { category: "formal", type: "earrings", name: "Gold Threader Earrings", price: 1300, desc: "Modern wavy gold threader earrings with minimalist elegance" },
 ];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => {
