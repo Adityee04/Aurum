@@ -53,6 +53,17 @@ import featherHeadband from "@assets/grunge_headpiece_6.jpeg";
 import batWingCirclet from "@assets/grunge_headpiece_7.jpeg";
 import spiderHairpin from "@assets/grunge_headpiece_8.jpeg";
 
+// Formal & Chic Necklace Images
+import silverCameoChoker from "@assets/formal_necklace_0.jpeg";
+import goldTassel from "@assets/formal_necklace_1.jpeg";
+import goldDropPearl from "@assets/formal_necklace_2.jpeg";
+import doubleLayerSnake from "@assets/formal_necklace_3.jpeg";
+import goldWaveChoker from "@assets/formal_necklace_4.jpeg";
+import bridalEpaulettes from "@assets/formal_necklace_5.jpeg";
+import beachStarfish from "@assets/formal_necklace_6.jpeg";
+import pearlNecklaceClassic from "@assets/formal_necklace_7.jpeg";
+import pearlTwistedChoker from "@assets/formal_necklace_8.jpeg";
+
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
   starPendant, y2kAccessory, haloRing, infinityPendant,
@@ -96,6 +107,15 @@ const productImages: Record<string, string> = {
   "grunge_headpiece_31": featherHeadband,
   "grunge_headpiece_32": batWingCirclet,
   "grunge_headpiece_33": spiderHairpin,
+  "formal_necklace_34": silverCameoChoker,
+  "formal_necklace_35": goldTassel,
+  "formal_necklace_36": goldDropPearl,
+  "formal_necklace_37": doubleLayerSnake,
+  "formal_necklace_38": goldWaveChoker,
+  "formal_necklace_39": bridalEpaulettes,
+  "formal_necklace_40": beachStarfish,
+  "formal_necklace_41": pearlNecklaceClassic,
+  "formal_necklace_42": pearlTwistedChoker,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
@@ -143,6 +163,17 @@ const uniqueProducts: any[] = [
   { category: "grunge", type: "headpiece", name: "Feather Gothic Headband", price: 1550, desc: "Black velvet headband with ornate gothic bow and dangling beads" },
   { category: "grunge", type: "headpiece", name: "Bat Wing Circlet Crown", price: 1800, desc: "Delicate silver circlet with bat skull pendant and beaded strands" },
   { category: "grunge", type: "headpiece", name: "Spider Hair Pins", price: 750, desc: "Pair of silver spider-shaped hair pins with detailed sculpting" },
+
+  // FORMAL & CHIC - NECKLACES
+  { category: "formal", type: "necklace", name: "Silver Cameo Choker", price: 1800, desc: "Elegant silver choker with vintage cameo pendant and delicate chain" },
+  { category: "formal", type: "necklace", name: "Gold Tassel Drop", price: 2100, desc: "Luxe two-tone gold tassel necklace with pearl accents and geometric design" },
+  { category: "formal", type: "necklace", name: "Gold Pearl Lariat", price: 1950, desc: "Sophisticated gold chain with pearl drop and adjustable lariat style" },
+  { category: "formal", type: "necklace", name: "Double Layer Snake Chain", price: 1750, desc: "Statement layered choker with snake chain detailing and gold bar pendant" },
+  { category: "formal", type: "necklace", name: "Gold Wave Choker", price: 1600, desc: "Smooth gold wave choker with minimalist elegant aesthetic" },
+  { category: "formal", type: "necklace", name: "Bridal Epaulettes", price: 2400, desc: "Dramatic shoulder piece with pearl strands and rhinestone details for special occasions" },
+  { category: "formal", type: "necklace", name: "Beach Star Necklace", price: 1850, desc: "Gold chain with natural pearl beads and gold starfish charm pendant" },
+  { category: "formal", type: "necklace", name: "Classic Pearl Strand", price: 1700, desc: "Timeless graduated pearl necklace with elegant closure" },
+  { category: "formal", type: "necklace", name: "Twisted Pearl Choker", price: 1900, desc: "Sophisticated twisted pearl design choker in lustrous white and grey tones" },
 ];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => {
