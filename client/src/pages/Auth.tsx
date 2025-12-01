@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { SiGoogle } from "react-icons/si";
 
 type AuthMode = "login" | "signup";
 type AuthMethod = "email" | "phone" | "google";
@@ -121,6 +122,15 @@ export default function Auth() {
       toast({ title: "Error", description: "OTP verification failed", variant: "destructive" });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      // Redirect to Google OAuth endpoint
+      window.location.href = "/api/auth/google";
+    } catch (error) {
+      toast({ title: "Error", description: "Google login failed", variant: "destructive" });
     }
   };
 
@@ -323,10 +333,11 @@ export default function Auth() {
                   type="button"
                   variant="outline"
                   className="w-full"
-                  disabled
+                  onClick={handleGoogleLogin}
                   data-testid="button-google-auth"
                 >
-                  Continue with Google (Coming Soon)
+                  <SiGoogle className="w-4 h-4 mr-2" />
+                  Continue with Google
                 </Button>
               </div>
             </>
