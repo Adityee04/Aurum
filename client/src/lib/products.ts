@@ -35,6 +35,14 @@ import crystalSpiderRing from "@assets/grunge_ring_5.jpeg";
 import redCrystalRing from "@assets/grunge_ring_6.jpeg";
 import silverRingSet from "@assets/grunge_ring_7.jpeg";
 
+// Grunge Goth Bracelet Images
+import strapsBracelet from "@assets/grunge_bracelet_0.jpeg";
+import skullStudBracelet from "@assets/grunge_bracelet_1.jpeg";
+import blackBraidedBracelet from "@assets/grunge_bracelet_2.jpeg";
+import studSpikedBracelet from "@assets/grunge_bracelet_3.jpeg";
+import yinYangCrossBracelet from "@assets/grunge_bracelet_4.jpeg";
+import scorpionBeadBracelet from "@assets/grunge_bracelet_5.jpeg";
+
 const defaultImages = [
   pearlNecklace, goldEarrings, serpentRing, pearlBracelet,
   starPendant, y2kAccessory, haloRing, infinityPendant,
@@ -64,6 +72,12 @@ const productImages: Record<string, string> = {
   "grunge_rings_17": crystalSpiderRing,
   "grunge_rings_18": redCrystalRing,
   "grunge_rings_19": silverRingSet,
+  "grunge_bracelets_20": strapsBracelet,
+  "grunge_bracelets_21": skullStudBracelet,
+  "grunge_bracelets_22": blackBraidedBracelet,
+  "grunge_bracelets_23": studSpikedBracelet,
+  "grunge_bracelets_24": yinYangCrossBracelet,
+  "grunge_bracelets_25": scorpionBeadBracelet,
 };
 
 // Truly unique products with realistic Indian pricing (₹300-₹2500)
@@ -93,6 +107,14 @@ const uniqueProducts: any[] = [
   { category: "grunge", type: "rings", name: "Red Crystal Spider Ring", price: 1050, desc: "Adjustable ring with dark red crystal accents and spider design" },
   { category: "grunge", type: "rings", name: "Multistone Heart Ring Set", price: 1400, desc: "Stackable ring collection with red crystals and gothic symbols" },
   { category: "grunge", type: "rings", name: "Silver Serpent Ring Set", price: 1500, desc: "Collection featuring snake, moon, dragon and winged rings in silver" },
+
+  // GRUNGE GOTH - BRACELETS
+  { category: "grunge", type: "bracelets", name: "Leather Strap Stack Bracelet", price: 850, desc: "Multi-strand black leather bracelets with metal oval studs and ornaments" },
+  { category: "grunge", type: "bracelets", name: "Skull Spike Studded Bracelet", price: 920, desc: "Stacked bracelets with silver skulls and metallic spike accents" },
+  { category: "grunge", type: "bracelets", name: "Black Braided Charm Bracelet", price: 780, desc: "Braided black leather with skull and spike charm details" },
+  { category: "grunge", type: "bracelets", name: "Pyramid Stud Leather Bracelet", price: 1050, desc: "Multiple black leather bands with cross and pyramid studs" },
+  { category: "grunge", type: "bracelets", name: "Yin Yang Cross Charm Bracelet", price: 920, desc: "Black cord bracelets with yin-yang circle and gothic cross charms" },
+  { category: "grunge", type: "bracelets", name: "Scorpion Bead Bracelet", price: 1100, desc: "Black beaded and oval bracelet set with scorpion and cross design" },
 ];
 
 export const products: Product[] = uniqueProducts.map((p, idx) => {
