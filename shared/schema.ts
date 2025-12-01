@@ -26,7 +26,8 @@ export const productTypes = [
   "hair-accessory",
   "headpiece",
   "brooch",
-  "anklet"
+  "anklet",
+  "shades"
 ] as const;
 
 export type ProductType = typeof productTypes[number];
